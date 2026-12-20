@@ -1,0 +1,14 @@
+{
+  "title": "Billing and wallet",
+  "description": "Manage your managed wallet and start an approved checkout.",
+  "wallet": "Wallet balance",
+  "packs": "Available packs",
+  "buy": "Continue",
+  "ledger": "Recent activity",
+  "emptyPacks": "No packs are currently available.",
+  "emptyLedger": "No wallet activity yet.",
+  "loading": "Loading billing…",
+  "loadError": "Billing could not be loaded.",
+  "checkoutError": "Checkout could not be started.",
+  "disabled": "Managed billing is not enabled for this installation."
+}

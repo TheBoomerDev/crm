@@ -3,6 +3,7 @@
 //! Validation happens once, at startup, and fails fast with a human readable
 //! message. The process never panics because of a missing or weak value.
 
+use std::collections::BTreeMap;
 use std::fmt;
 use std::net::SocketAddr;
 use std::path::PathBuf;
@@ -71,7 +72,8 @@ pub struct ConfigInput {
     pub stripe_secret_key: Option<String>,
     pub stripe_webhook_secret: Option<String>,
     pub stripe_publishable_key: Option<String>,
-    pub stripe_managed_price_id: Option<String>,
+    /// JSON map: pack_id -> {"price_id":"price_...","credits":N}.
+    pub stripe_credit_packs: Option<String>,
     pub clerk_jwks_url: Option<String>,
     pub clerk_issuer: Option<String>,
     pub clerk_authorized_parties: Option<String>,
@@ -115,7 +117,7 @@ pub struct Config {
     stripe_secret_key: Option<String>,
     stripe_webhook_secret: Option<String>,
     stripe_publishable_key: Option<String>,
-    stripe_managed_price_id: Option<String>,
+    stripe_credit_packs: BTreeMap<String, CreditPack>,
     /// Hosts accepted by the MCP transport (`CRM_MCP_ALLOWED_HOSTS`).
     ///
     /// rmcp rejects any `Host` header outside this list (DNS-rebinding guard).
@@ -131,6 +133,12 @@ pub struct Config {
     pub twenty_base_url: Option<String>,
     /// Twenty API key (`CRM_TWENTY_API_KEY`).
     twenty_api_key: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct CreditPack {
+    pub price_id: String,
+    pub credits: u64,
 }
 
 impl fmt::Debug for Config {
@@ -281,7 +289,7 @@ impl Config {
         let stripe_secret_key = normalize_optional(raw.stripe_secret_key);
         let stripe_webhook_secret = normalize_optional(raw.stripe_webhook_secret);
         let stripe_publishable_key = normalize_optional(raw.stripe_publishable_key);
-        let stripe_managed_price_id = normalize_optional(raw.stripe_managed_price_id);
+        let stripe_credit_packs = parse_credit_packs(raw.stripe_credit_packs)?;
         let clerk_jwks_url = normalize_optional(raw.clerk_jwks_url);
         let clerk_issuer = normalize_optional(raw.clerk_issuer);
         let clerk_authorized_parties = raw
@@ -371,7 +379,7 @@ impl Config {
             stripe_secret_key,
             stripe_webhook_secret,
             stripe_publishable_key,
-            stripe_managed_price_id,
+            stripe_credit_packs,
             clerk_jwks_url,
             clerk_issuer,
             clerk_authorized_parties,
@@ -398,8 +406,12 @@ impl Config {
     pub fn stripe_publishable_key(&self) -> Option<&str> {
         self.stripe_publishable_key.as_deref()
     }
-    pub fn stripe_managed_price_id(&self) -> Option<&str> {
-        self.stripe_managed_price_id.as_deref()
+    pub fn credit_pack(&self, pack_id: &str) -> Option<&CreditPack> {
+        self.stripe_credit_packs.get(pack_id)
+    }
+
+    pub fn credit_pack_ids(&self) -> impl Iterator<Item = &str> {
+        self.stripe_credit_packs.keys().map(String::as_str)
     }
 
     /// JWT signing secret. Kept behind an accessor so it cannot be logged by
@@ -411,6 +423,24 @@ impl Config {
     pub fn clerk_secret_key(&self) -> Option<&str> {
         self.clerk_secret_key.as_deref()
     }
+}
+
+fn parse_credit_packs(raw: Option<String>) -> Result<BTreeMap<String, CreditPack>, AppError> {
+    let Some(raw) = normalize_optional(raw) else {
+        return Ok(BTreeMap::new());
+    };
+    let packs: BTreeMap<String, CreditPack> = serde_json::from_str(&raw)
+        .map_err(|_| AppError::config("STRIPE_CREDIT_PACKS debe ser JSON válido."))?;
+    if packs.is_empty()
+        || packs.iter().any(|(id, pack)| {
+            id.trim().is_empty() || !pack.price_id.starts_with("price_") || pack.credits == 0
+        })
+    {
+        return Err(AppError::config(
+            "STRIPE_CREDIT_PACKS contiene packs inválidos: id no vacío, price_id price_... y credits > 0.",
+        ));
+    }
+    Ok(packs)
 }
 
 fn normalize_optional(value: Option<String>) -> Option<String> {
@@ -459,7 +489,9 @@ mod tests {
             billing_mode: Some("managed".into()),
             stripe_secret_key: Some("sk_test_config_only".into()),
             stripe_webhook_secret: Some("whsec_config_only".into()),
-            stripe_managed_price_id: Some("price_approved_test".into()),
+            stripe_credit_packs: Some(
+                r#"{"starter":{"price_id":"price_approved_test","credits":100}}"#.into(),
+            ),
             clerk_secret_key: Some("sk_test_config_only".into()),
             clerk_jwks_url: Some("https://clerk.example/.well-known/jwks.json".into()),
             clerk_issuer: Some("https://clerk.example".into()),

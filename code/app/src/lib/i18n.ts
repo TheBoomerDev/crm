@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next"
 
 import enActivities from "@/locales/en/activities.json"
 import enAuth from "@/locales/en/auth.json"
+import enBilling from "@/locales/en/billing.json"
 import enCalendar from "@/locales/en/calendar.json"
 import enCommon from "@/locales/en/common.json"
 import enCompanies from "@/locales/en/companies.json"
@@ -15,6 +16,7 @@ import enSettings from "@/locales/en/settings.json"
 import enUsers from "@/locales/en/users.json"
 import esActivities from "@/locales/es/activities.json"
 import esAuth from "@/locales/es/auth.json"
+import esBilling from "@/locales/es/billing.json"
 import esCalendar from "@/locales/es/calendar.json"
 import esCommon from "@/locales/es/common.json"
 import esCompanies from "@/locales/es/companies.json"
@@ -35,6 +37,7 @@ export const resources = {
     common: enCommon,
     nav: enNav,
     auth: enAuth,
+    billing: enBilling,
     calendar: enCalendar,
     companies: enCompanies,
     contacts: enContacts,
@@ -49,6 +52,7 @@ export const resources = {
     common: esCommon,
     nav: esNav,
     auth: esAuth,
+    billing: esBilling,
     calendar: esCalendar,
     companies: esCompanies,
     contacts: esContacts,
@@ -113,6 +117,7 @@ void i18n.use(initReactI18next).init({
     "common",
     "nav",
     "auth",
+    "billing",
     "calendar",
     "companies",
     "contacts",

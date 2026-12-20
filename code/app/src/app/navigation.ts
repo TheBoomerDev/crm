@@ -5,6 +5,7 @@ import {
   HistoryIcon,
   KanbanIcon,
   BadgePercentIcon,
+  WalletCardsIcon,
   SettingsIcon,
   UsersIcon,
   type LucideIcon,
@@ -29,6 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: "/contacts", labelKey: "contacts", icon: UsersIcon },
   { to: "/pipeline", labelKey: "pipeline", icon: KanbanIcon },
   { to: "/offers", labelKey: "offers", icon: BadgePercentIcon },
+  { to: "/billing", labelKey: "billing", icon: WalletCardsIcon },
   { to: "/activities", labelKey: "activities", icon: CalendarDaysIcon },
 ]
 

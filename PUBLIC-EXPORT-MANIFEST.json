@@ -1,11 +1,11 @@
 {
   "format": 1,
   "project": "crm-core",
-  "source_commit": "70ef700215b2548ffb7fa95e91294ab24982d923",
-  "source_tree": "69ae22c4185b2feda2c4662c98c254e8d853cd8f",
-  "tag": "crm-auth-registration",
+  "source_commit": "63625fb29eacd0dad631f17d7bcaf3987376a0b7",
+  "source_tree": "ec087f049e716973c656fc928ba6b278d89f4c5c",
+  "tag": "63625fb",
   "image_digest": null,
-  "file_count": 368,
+  "file_count": 372,
   "files": [
     {
       "path": ".dockerignore",
@@ -109,7 +109,7 @@
     },
     {
       "path": "code/api/src/billing.rs",
-      "sha256": "7a1dfae0e1f61c0728fb77e7f054776f474b6e0add471c2a9ce3665c77175be0"
+      "sha256": "73e4b5cd14de7626fa02f460034c5d5832b552b10c0ff29fc70ad6143f2b4e5a"
     },
     {
       "path": "code/api/src/cli/mod.rs",
@@ -117,11 +117,11 @@
     },
     {
       "path": "code/api/src/config.rs",
-      "sha256": "d8d9f4de86bb2206aa12f349bbdd5f9af9720e089aaf9a49b33ebe3e34b24858"
+      "sha256": "b2f78bec38db3a98925c5f171f9163df9af4a166c3039dbd1d83685292c22c82"
     },
     {
       "path": "code/api/src/db/indexes.rs",
-      "sha256": "517336090101bb21c3716e2505311be1bfa29e3653eb4156190f8d8e30881ae9"
+      "sha256": "262c956517904a91f414e045c0453d7d8423d739212eb9407377955ea5888bbd"
     },
     {
       "path": "code/api/src/db/migrations.rs",
@@ -457,7 +457,7 @@
     },
     {
       "path": "code/api/src/wallet.rs",
-      "sha256": "69ad766cfd310c95d617786c20e706308eee52720ca9034fad7c1d674fb42c4e"
+      "sha256": "3f441f22b29e55dd900b6a09b283ed3306d7865a1f624e25e4d2aaa41c6fd133"
     },
     {
       "path": "code/api/tests/activities_acceptance.rs",
@@ -625,7 +625,7 @@
     },
     {
       "path": "code/app/src/app/navigation.ts",
-      "sha256": "8ee4dd6c523e22fb3c7725fd4d1980cb6617b1795a77e90042ea6b8342dfd0c5"
+      "sha256": "528c24ff769ef730bc2900d541b9c84c3e71df9c62e455fb91e3dd502db57070"
     },
     {
       "path": "code/app/src/app/router.test.tsx",
@@ -633,7 +633,7 @@
     },
     {
       "path": "code/app/src/app/router.tsx",
-      "sha256": "744c01cd64c22869f8cf3dcff1bc590f63679a3803fa86110d5a873c2cea1c94"
+      "sha256": "e0e4b309ed23b407fc69da9b7235a83b1f5f49386ffe2aafa7882f9339a23820"
     },
     {
       "path": "code/app/src/app/shell.test.tsx",
@@ -870,6 +870,14 @@
     {
       "path": "code/app/src/features/auth/use-auth.ts",
       "sha256": "94ef729c53c9ce5a17fe05b38612f0f5b84f85c74c75aaed548d71773cbf416e"
+    },
+    {
+      "path": "code/app/src/features/billing/api.ts",
+      "sha256": "654cf5d5f208a2deb2e469f7bab45052b07671a07aa9b4f7a2bf3d102582f52b"
+    },
+    {
+      "path": "code/app/src/features/billing/billing-page.tsx",
+      "sha256": "e293022f4ee6645ebb07c09bdc63ff0f4515d7873e60385885e27237333d9d41"
     },
     {
       "path": "code/app/src/features/calendar/api.ts",
@@ -1277,7 +1285,7 @@
     },
     {
       "path": "code/app/src/lib/i18n.ts",
-      "sha256": "b1a003842a81be6a345b7355dc9decf94febf7d5a03ce23701f57ffe628ec737"
+      "sha256": "167747f008726abb4600d1bb7eb10dbd7eaac9d48ad0399af6fe35cc1497f112"
     },
     {
       "path": "code/app/src/lib/optimistic.ts",
@@ -1312,6 +1320,10 @@
       "sha256": "a33d7f566a5f122807f518d06151b472dd93b405fdc2c4e90a4a4f23d5cafd2d"
     },
     {
+      "path": "code/app/src/locales/en/billing.json",
+      "sha256": "7041b05fe4e74a0d97ff07f40bc08fae05565c5314d9310a99baa01a010ba12a"
+    },
+    {
       "path": "code/app/src/locales/en/calendar.json",
       "sha256": "06842cf8b3b129f6ce9ec39e33ac009b530f5d936e105163911433f69673aac8"
     },
@@ -1333,7 +1345,7 @@
     },
     {
       "path": "code/app/src/locales/en/nav.json",
-      "sha256": "6bf13e4b0d83194975680b80bbc49e6b208c7017ae8e41fdec37cf54e971fbd8"
+      "sha256": "6f274f51da9401a41a5235767265e52b43f3c76302fdb370adb2458d62d6391b"
     },
     {
       "path": "code/app/src/locales/en/next-actions.json",
@@ -1360,6 +1372,10 @@
       "sha256": "61f395b8596b52c4b2b6aaebb4eeb8f51a5d05df3e14075bef6f03a1c4baa1c2"
     },
     {
+      "path": "code/app/src/locales/es/billing.json",
+      "sha256": "f6773bc54f003096b9ef9e02f3c24d46f1cf44b14ef1e22ebe158ad09b337854"
+    },
+    {
       "path": "code/app/src/locales/es/calendar.json",
       "sha256": "31902433b635188e9e3f07e5556b44b42c0b6d993ebfdb48c197ccb878004dac"
     },
@@ -1381,7 +1397,7 @@
     },
     {
       "path": "code/app/src/locales/es/nav.json",
-      "sha256": "ff489b923e6d02daab6772486582d07ab363bc54bcdfe3153370b5f5affad6d2"
+      "sha256": "4c4fade7a76217ceb0acdcaa6de60087136d34e3f0e98cef7005feb10d962873"
     },
     {
       "path": "code/app/src/locales/es/next-actions.json",

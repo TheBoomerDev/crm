@@ -1,0 +1,14 @@
+{
+  "title": "Facturación y wallet",
+  "description": "Gestiona tu wallet administrada e inicia un checkout aprobado.",
+  "wallet": "Saldo de wallet",
+  "packs": "Packs disponibles",
+  "buy": "Continuar",
+  "ledger": "Actividad reciente",
+  "emptyPacks": "No hay packs disponibles ahora mismo.",
+  "emptyLedger": "Todavía no hay actividad en la wallet.",
+  "loading": "Cargando facturación…",
+  "loadError": "No se pudo cargar la facturación.",
+  "checkoutError": "No se pudo iniciar el checkout.",
+  "disabled": "La facturación administrada no está habilitada en esta instalación."
+}

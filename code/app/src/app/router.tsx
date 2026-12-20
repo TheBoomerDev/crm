@@ -30,6 +30,7 @@ const ContactsPage = lazy(() => import("@/features/contacts/contacts-page"))
 const ContactDetailPage = lazy(() => import("@/features/contacts/contact-detail"))
 const PipelinePage = lazy(() => import("@/features/deals/pipeline-page"))
 const OffersPage = lazy(() => import("@/features/offers/offers-page"))
+const BillingPage = lazy(() => import("@/features/billing/billing-page"))
 const ActivitiesPage = lazy(() => import("@/features/activities/activities-page"))
 const SettingsPage = lazy(() => import("@/features/settings/settings-page"))
 const UsersSettingsPage = lazy(() => import("@/features/users/users-page"))
@@ -90,6 +91,7 @@ export function AppRouter() {
           <Route path="contacts/:id" element={page(<ContactDetailPage />)} />
           <Route path="pipeline" element={page(<PipelinePage />)} />
           <Route path="offers" element={page(<OffersPage />)} />
+          <Route path="billing" element={page(<BillingPage />)} />
           <Route path="activities" element={page(<ActivitiesPage />)} />
           <Route path="settings" element={page(<SettingsPage />)} />
           {/* `/settings/users` (API.md §Usuarios): pantalla propia y solo

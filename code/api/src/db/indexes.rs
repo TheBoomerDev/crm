@@ -279,6 +279,12 @@ pub fn specified_indexes() -> BTreeMap<&'static str, Vec<IndexModel>> {
         "wallet_ledger_tenant_org_idempotency_unique",
     ));
 
+    let wallet_balances = by_collection.entry("wallet_balances").or_default();
+    wallet_balances.push(unique(
+        doc! { "tenantId": 1, "orgId": 1 },
+        "wallet_balances_tenant_org_unique",
+    ));
+
     // import_jobs ----------------------------------------------------------
     by_collection.entry("import_jobs").or_default().push(plain(
         doc! { "status": 1, "started_at": -1 },
@@ -416,7 +422,7 @@ mod tests {
     #[test]
     fn declares_every_index_from_the_data_model() {
         let grouped = specified_indexes();
-        assert_eq!(grouped.len(), 19, "diecinueve colecciones con índices");
+        assert_eq!(grouped.len(), 20, "veinte colecciones con índices");
 
         let names: Vec<String> = grouped
             .values()
@@ -431,7 +437,7 @@ mod tests {
 
         assert_eq!(
             names.len(),
-            55,
+            56,
             "MODELO_DATOS §11 más los índices del catálogo, ofertas y wallet managed, hay {}",
             names.len()
         );
@@ -462,6 +468,7 @@ mod tests {
         assert_eq!(counts["events"], 2);
         assert_eq!(counts["wallet_reservations"], 2);
         assert_eq!(counts["wallet_ledger"], 2);
+        assert_eq!(counts["wallet_balances"], 1);
         assert_eq!(counts["import_jobs"], 1);
     }
 }
