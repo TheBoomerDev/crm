@@ -1,9 +1,9 @@
 {
   "format": 1,
   "project": "crm-core",
-  "source_commit": "cef25ba430f05ba3e40028aac0a6966b00ee55c2",
-  "source_tree": "236b055377a1c8c1677231c43c4f1d053a92600c",
-  "tag": "cef25ba",
+  "source_commit": "256c26a4079436e03755408c03cf48b3b23e558d",
+  "source_tree": "279c1ec38b3bd1e28304bc6723f4f0f0aafccd2f",
+  "tag": "256c26a",
   "image_digest": null,
   "file_count": 372,
   "files": [
@@ -833,7 +833,7 @@
     },
     {
       "path": "code/app/src/features/auth/login-page.tsx",
-      "sha256": "a14544e0ed671ccbb215a2d8f9a752aff8cd4dd23ba34d81c620daf7d4fc649c"
+      "sha256": "90cdc3d91dd928c77bc12816a7a7c5be24a15bdf242ebbabc7da32c235c7900e"
     },
     {
       "path": "code/app/src/features/auth/managed-clerk.tsx",
@@ -1317,7 +1317,7 @@
     },
     {
       "path": "code/app/src/locales/en/auth.json",
-      "sha256": "a33d7f566a5f122807f518d06151b472dd93b405fdc2c4e90a4a4f23d5cafd2d"
+      "sha256": "e18fb5ce636803e3786eda9573cc8d5c6133247112d4f75efee2cf5b62bf854b"
     },
     {
       "path": "code/app/src/locales/en/billing.json",
@@ -1369,7 +1369,7 @@
     },
     {
       "path": "code/app/src/locales/es/auth.json",
-      "sha256": "61f395b8596b52c4b2b6aaebb4eeb8f51a5d05df3e14075bef6f03a1c4baa1c2"
+      "sha256": "848077fa33d02c3725010c9bac434dc238b359f720bbe94a0f052a82bfc87251"
     },
     {
       "path": "code/app/src/locales/es/billing.json",

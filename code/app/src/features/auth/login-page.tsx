@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import * as React from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { useNavigate, useSearchParams } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { z } from "zod"
 
 import { LanguageSwitcher } from "@/components/language-switcher"
@@ -164,6 +164,12 @@ export default function LoginPage() {
           <Button type="submit" className="w-full" disabled={isSubmitting}>
             {isSubmitting ? t("auth:login.submitting") : t("auth:login.submit")}
           </Button>
+          <p className="text-center text-sm text-muted-foreground">
+            {t("auth:login.noAccount")} {" "}
+            <Link className="font-medium text-foreground underline-offset-4 hover:underline" to="/sign-up">
+              {t("auth:login.createAccount")}
+            </Link>
+          </p>
         </form>
       </div>
     </div>
