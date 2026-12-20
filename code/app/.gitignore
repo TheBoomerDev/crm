@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+# wrangler deja aquí bundles temporales al correr `pages dev`.
+.wrangler
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+.vite
+coverage

@@ -1,0 +1,100 @@
+{
+  "nav": "Importación",
+  "title": "Importar desde Twenty",
+  "description": "Trae al CRM las empresas, contactos y oportunidades que ya existen en Twenty como un trabajo auditable: primero la previsualización, después la escritura.",
+  "status": {
+    "heading": "Conexión",
+    "label": "Twenty",
+    "configured": "Configurado",
+    "notConfigured": "Sin configurar",
+    "connected": "Responde",
+    "unreachable": "No responde",
+    "host": "Host",
+    "unknownHost": "Desconocido",
+    "reach": "Respuesta",
+    "checking": "Comprobando la conexión…",
+    "refresh": "Volver a comprobar",
+    "hint": "El token de Twenty vive en la configuración del servidor; esta pantalla no lo pide ni lo muestra nunca."
+  },
+  "recent": {
+    "title": "Última importación",
+    "running": "Hay un job en marcha ({{id}}).",
+    "completed": "Terminada {{when}}: {{created}} creados, {{updated}} actualizados, {{skipped}} omitidos.",
+    "failed": "El último job falló ({{id}}).",
+    "warning": "Ya hay una importación completada en las últimas 24 h. Volver a lanzarla omitirá o actualizará los registros que ya tienen id de Twenty.",
+    "none": "Todavía no hay importaciones de Twenty."
+  },
+  "form": {
+    "heading": "Qué importar",
+    "entitiesLegend": "Entidades",
+    "entities": {
+      "companies": "Empresas",
+      "contacts": "Contactos (people de Twenty)",
+      "deals": "Oportunidades (opportunities de Twenty)"
+    },
+    "entitiesHint": "Los registros se emparejan primero por su id de Twenty y después por dominio o email.",
+    "policyLegend": "Si el registro ya existe",
+    "policy": {
+      "skip": "Omitirlo",
+      "update_empty": "Rellenar solo los campos vacíos",
+      "overwrite": "Sobrescribir los campos importados"
+    },
+    "policyHint": "Nunca se borra nada y las notas locales no se pisan.",
+    "limitLabel": "Tope de filas por entidad",
+    "limitPlaceholder": "Todas",
+    "limitHint": "Déjalo vacío para importarlo todo. Twenty se lee en lotes de 60.",
+    "limitInvalid": "Escribe un número entero entre 1 y 10000, o déjalo vacío.",
+    "noEntities": "Elige al menos una entidad."
+  },
+  "preview": {
+    "heading": "Previsualización",
+    "description": "No se escribió nada: esto es lo que haría la importación.",
+    "empty": "Lanza una previsualización para ver cuántos registros se crearían, actualizarían u omitirían."
+  },
+  "report": {
+    "title": "Resultado",
+    "jobLabel": "Job",
+    "status": {
+      "running": "En marcha",
+      "completed": "Completado",
+      "failed": "Fallido"
+    },
+    "dryRun": "Solo previsualización: no se escribió nada.",
+    "error": "El job se detuvo con un error: {{message}}",
+    "created": "Creados",
+    "updated": "Actualizados",
+    "skipped": "Omitidos",
+    "failed": "Fallidos",
+    "total": "Total",
+    "issues": "Incidencias por fila",
+    "noIssues": "Ninguna fila falló.",
+    "issuesTruncated": "Se muestran {{shown}} de {{total}} incidencias.",
+    "pending": "Esperando a que termine el job…",
+    "issueColumns": {
+      "entity": "Entidad",
+      "externalId": "Id de origen",
+      "code": "Motivo",
+      "message": "Detalle"
+    }
+  },
+  "actions": {
+    "preview": "Previsualizar",
+    "run": "Lanzar importación",
+    "confirmRun": "Sí, lanzar la importación",
+    "cancel": "Cancelar"
+  },
+  "confirm": {
+    "title": "¿Lanzar la importación?",
+    "description": "Se importarán {{entities}} con la política «{{policy}}». No se borra nada y las notas locales se conservan.",
+    "dryRun": "La previsualización no escribió nada. Esta ejecución sí escribe en la base de datos."
+  },
+  "error": {
+    "unauthorized": "Tu sesión caducó. Vuelve a entrar.",
+    "forbidden": "Solo los administradores pueden lanzar importaciones.",
+    "unavailable": "El servicio de importación todavía no está disponible.",
+    "unknown": "La petición falló: {{message}}"
+  },
+  "note": {
+    "micros": "Twenty guarda los importes de las oportunidades en micros; al entrar se dividen por 1.000.000."
+  }
+}

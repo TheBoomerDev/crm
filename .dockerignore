@@ -1,0 +1,27 @@
+# Contexto de build mínimo: sin esto, `COPY code/app/ ./` arrastra
+# node_modules (cientos de MB) y cada build tarda minutos más.
+# El lockfile y Cargo.lock SÍ se copian: son la garantía de reproducibilidad.
+
+.git
+.gitignore
+
+# Artefactos de compilación y dependencias
+code/api/target
+code/app/node_modules
+code/app/dist
+code/app/test-results
+code/app/playwright-report
+code/app/.vite
+
+# Entorno y secretos: nunca en una imagen
+.env
+.env.*
+!code/api/.env.example
+!code/app/.env.example
+*.pem
+*.key
+
+# Datos locales y basura
+*.log
+.DS_Store
+coverage

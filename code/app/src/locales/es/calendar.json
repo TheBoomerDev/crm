@@ -1,0 +1,95 @@
+{
+  "title": "Calendario del mes",
+  "description": "Todo lo agendado del mes, en una rejilla de siete columnas.",
+  "today": "Hoy",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "Mes siguiente",
+  "monthSelect": "Mes",
+  "yearSelect": "Año",
+  "counters": {
+    "label": "Contadores del mes",
+    "open": "Abiertas",
+    "overdue": "Vencidas",
+    "doneThisMonth": "Hechas este mes"
+  },
+  "grid": {
+    "label": "Calendario de {{month}}",
+    "cell": "{{date}} — {{count}} eventos",
+    "cellEmpty": "{{date}} — sin eventos",
+    "hidden": "{{count}} más",
+    "loading": "Cargando el mes"
+  },
+  "event": {
+    "utc": "{{time}} UTC",
+    "kind": {
+      "task": "Acción",
+      "interaction": "Interacción"
+    },
+    "type": {
+      "call": "Llamada",
+      "email": "Email",
+      "meeting": "Reunión",
+      "visit": "Visita",
+      "whatsapp": "WhatsApp",
+      "note": "Nota",
+      "other": "Otra"
+    },
+    "priority": {
+      "low": "Baja",
+      "normal": "Normal",
+      "high": "Alta"
+    },
+    "status": {
+      "open": "Abierta",
+      "done": "Hecha",
+      "cancelled": "Cancelada"
+    },
+    "open": "Abrir detalle"
+  },
+  "agenda": {
+    "label": "Agenda del mes",
+    "count_one": "{{count}} evento",
+    "count_other": "{{count}} eventos",
+    "empty": "Ningún día de este mes tiene eventos."
+  },
+  "empty": {
+    "title": "Nada agendado este mes",
+    "description": "El calendario se llena a medida que creas acciones. Empieza con una llamada o un seguimiento.",
+    "action": "Crear acción"
+  },
+  "error": {
+    "title": "No se pudo cargar el calendario",
+    "description": "El servidor no respondió. Inténtalo de nuevo en un momento.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a entrar para ver el mes."
+  },
+  "dayPanel": {
+    "title": "Día seleccionado",
+    "close": "Cerrar el panel del día",
+    "empty": "Nada agendado este día",
+    "emptyTitle": "Nada agendado este día",
+    "emptyDescription": "Crea una acción para este día o elige otro en la rejilla.",
+    "count_one": "{{count}} evento",
+    "count_other": "{{count}} eventos",
+    "create": "Crear acción",
+    "createForDay": "Crear acción este día",
+    "noCompany": "Sin empresa",
+    "outcomeLabel": "Resultado",
+    "outcomePlaceholder": "Qué salió de la acción (opcional)",
+    "newDateLabel": "Nueva fecha y hora",
+    "reasonLabel": "Motivo de la cancelación",
+    "cancelHint": "El motivo queda en el histórico y la cancelación no se deshace.",
+    "dismiss": "Descartar",
+    "completed": "Acción completada",
+    "rescheduled": "Acción reprogramada",
+    "cancelled": "Acción cancelada",
+    "actions": {
+      "complete": "Completar",
+      "reschedule": "Reprogramar",
+      "cancel": "Cancelar",
+      "cancelConfirm": "Confirmar cancelación",
+      "edit": "Editar",
+      "confirmComplete": "Confirmar finalización",
+      "confirmReschedule": "Confirmar nueva fecha"
+    }
+  }
+}

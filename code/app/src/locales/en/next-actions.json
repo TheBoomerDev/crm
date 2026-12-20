@@ -1,0 +1,76 @@
+{
+  "title": "Next actions",
+  "description": "Pending work ordered by due date, with priority as the tie-break.",
+  "listLabel": "Next actions grouped by urgency",
+  "loading": "Loading next actions",
+  "horizon": {
+    "label": "Horizon",
+    "days_one": "Next {{count}} day",
+    "days_other": "Next {{count}} days"
+  },
+  "buckets": {
+    "overdue": "Overdue",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "this_week": "This week",
+    "later": "Later"
+  },
+  "group": {
+    "count_one": "{{count}} action",
+    "count_other": "{{count}} actions",
+    "showAll_one": "Show {{count}} more",
+    "showAll_other": "Show {{count}} more",
+    "showLess": "Show fewer"
+  },
+  "row": {
+    "complete": "Complete {{title}}",
+    "reschedule": "Reschedule {{title}}",
+    "overdue_one": "{{count}} day late",
+    "overdue_other": "{{count}} days late",
+    "open": "Open details"
+  },
+  "actions": {
+    "tomorrow": "Move to tomorrow",
+    "nextWeek": "Move to next week"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High"
+  },
+  "type": {
+    "call": "Call",
+    "email": "Email",
+    "meeting": "Meeting",
+    "visit": "Visit",
+    "whatsapp": "WhatsApp",
+    "note": "Note",
+    "other": "Other"
+  },
+  "counters": {
+    "label": "Next actions summary",
+    "overdue": "Overdue",
+    "today": "Today",
+    "thisWeek": "This week"
+  },
+  "empty": {
+    "title": "Nothing pending in this horizon",
+    "description": "No open action is due in the next {{days}} days. Widen the horizon or plan the next step from the calendar.",
+    "action": "Create action from the calendar"
+  },
+  "error": {
+    "title": "The list could not be loaded",
+    "description": "There is no connection to the server, or it answered with an error.",
+    "unauthorized": "Your session expired. Sign in again to keep working.",
+    "retry": "Retry"
+  },
+  "complete": {
+    "errorTitle": "The action could not be completed",
+    "errorDescription": "The row is back in the list: retry when the connection recovers."
+  },
+  "reschedule": {
+    "errorTitle": "The action could not be rescheduled",
+    "errorDescription": "The action keeps its original date."
+  },
+  "viewAll": "View all"
+}

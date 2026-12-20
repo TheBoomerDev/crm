@@ -1,0 +1,20 @@
+{
+  "title": "Ofertas y descuentos",
+  "description": "Define productos, servicios y las reglas comerciales que el CRM puede aplicar automáticamente.",
+  "catalog": "Productos y servicios",
+  "catalogDescription": "Precios base versionados para usar en ofertas.",
+  "rules": "Reglas de descuento",
+  "rulesDescription": "Límites y descuentos que no necesitan aprobación manual.",
+  "code": "Código",
+  "name": "Nombre",
+  "price": "Precio base",
+  "unit": "Unidad",
+  "ruleName": "Nombre de la regla",
+  "discountValue": "Descuento máximo",
+  "priority": "Prioridad",
+  "addItem": "Añadir producto o servicio",
+  "addRule": "Añadir regla",
+  "emptyCatalog": "Todavía no hay productos o servicios.",
+  "emptyRules": "Todavía no hay reglas de descuento.",
+  "loadError": "No se pudo cargar el catálogo comercial."
+}

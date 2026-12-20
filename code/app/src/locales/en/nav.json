@@ -1,0 +1,14 @@
+{
+  "dashboard": "Dashboard",
+  "next": "Next actions",
+  "companies": "Companies",
+  "contacts": "Contacts",
+  "pipeline": "Pipeline",
+  "offers": "Offers",
+  "activities": "Activities",
+  "settings": "Settings",
+  "workspace": "Workspace",
+  "collapseSidebar": "Collapse menu",
+  "expandSidebar": "Expand menu",
+  "versionLabel": "System version: {{version}}"
+}

@@ -1,0 +1,251 @@
+{
+  "title": "Empresas",
+  "description": "Cada cuenta, su relación y lo próximo que le debes.",
+  "searchPlaceholder": "Buscar por nombre o dominio",
+  "actions": {
+    "new": "Nueva empresa"
+  },
+  "filters": {
+    "relationship": "Relación",
+    "allRelationships": "Todas",
+    "tag": "Etiqueta",
+    "tagPlaceholder": "Filtrar por etiqueta",
+    "chip": {
+      "q": "Búsqueda: {{value}}",
+      "relationship": "Relación: {{value}}",
+      "tag": "Etiqueta: {{value}}"
+    },
+    "remove": "Quitar filtro: {{label}}",
+    "clear": "Limpiar filtros"
+  },
+  "empty": {
+    "title": "Aún no hay empresas",
+    "description": "Crea la primera o importa un CSV.",
+    "action": "Crear empresa"
+  },
+  "noResults": {
+    "title": "Ninguna empresa coincide con estos filtros",
+    "description": "Quita un filtro o busca otro nombre o dominio."
+  },
+  "columns": {
+    "name": "Empresa",
+    "domain": "Dominio",
+    "relationship": "Relación",
+    "tags": "Etiquetas",
+    "owner": "Responsable",
+    "nextAction": "Próxima acción",
+    "updated": "Actualizada"
+  },
+  "relationship": {
+    "prospect": "Prospecto",
+    "client": "Cliente",
+    "past": "Antiguo",
+    "partner": "Socio",
+    "other": "Otro"
+  },
+  "pagination": {
+    "summary": "{{total}} empresas",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "selection": {
+    "count": "{{count}} seleccionadas",
+    "clear": "Quitar selección"
+  },
+  "cards": {
+    "updated": "Actualizada {{date}}"
+  },
+  "error": {
+    "description": "La API no respondió. Comprueba la conexión y vuelve a intentarlo.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a iniciar sesión para seguir trabajando."
+  },
+  "form": {
+    "title": "Nueva empresa",
+    "description": "Solo el nombre es obligatorio. El resto se puede completar después desde la ficha.",
+    "nameLabel": "Nombre",
+    "namePlaceholder": "Acme Iberia",
+    "domainLabel": "Dominio",
+    "domainPlaceholder": "acme.es",
+    "optional": "Opcional",
+    "submit": "Crear empresa",
+    "submitting": "Creando…",
+    "created": "{{name}} creada",
+    "errors": {
+      "nameRequired": "El nombre es obligatorio.",
+      "nameTooLong": "El nombre no puede pasar de 160 caracteres.",
+      "domainInvalid": "Escribe un dominio como acme.es.",
+      "domainTooLong": "El dominio no puede pasar de 255 caracteres.",
+      "conflict": "Ya existe una empresa con ese dominio.",
+      "generic": "No se pudo crear la empresa. Inténtalo de nuevo.",
+      "updateFailed": "No se pudo actualizar la empresa. Inténtalo de nuevo."
+    },
+    "fields": {
+      "legalName": "Razón social",
+      "website": "Sitio web",
+      "industry": "Sector",
+      "size": "Tamaño de empresa",
+      "country": "País",
+      "city": "Ciudad",
+      "address": "Dirección",
+      "postalCode": "Código postal",
+      "phone": "Teléfono",
+      "ownerId": "ID del responsable",
+      "source": "Origen",
+      "relationship": "Relación",
+      "tags": "Etiquetas",
+      "tagsHint": "Separa las etiquetas con comas.",
+      "notes": "Notas"
+    },
+    "editTitle": "Editar empresa",
+    "editDescription": "Los cambios afectan a toda la ficha: listas, contactos y oportunidades.",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando…",
+    "updated": "{{name}} actualizada"
+  },
+  "detail": {
+    "back": "Volver a empresas",
+    "meta": {
+      "owner": "Responsable",
+      "unassignedOwner": "Sin asignar",
+      "created": "Creada {{date}}",
+      "updated": "Actualizada {{date}}",
+      "archived": "Archivada el {{date}}",
+      "archivedBadge": "Archivada",
+      "noDomain": "Sin dominio",
+      "tagsLabel": "Etiquetas",
+      "noTags": "Sin etiquetas"
+    },
+    "notFound": {
+      "code": "404",
+      "title": "Esta empresa no existe",
+      "description": "El enlace puede ser antiguo o la empresa se fusionó o se borró.",
+      "action": "Volver a empresas"
+    },
+    "error": {
+      "title": "No se pudo cargar la empresa",
+      "description": "La API no respondió. Comprueba la conexión y vuelve a intentarlo.",
+      "retry": "Reintentar"
+    },
+    "nextAction": {
+      "title": "Próxima acción",
+      "none": "Sin seguimiento",
+      "noneDescription": "Esta cuenta no tiene nada pendiente. Decide el siguiente paso.",
+      "untitled": "Acción sin título",
+      "due": "Vence el {{date}}",
+      "create": "Crear acción"
+    },
+    "counts": {
+      "contacts": "Contactos",
+      "deals": "Oportunidades",
+      "openDeals": "Oportunidades abiertas",
+      "openTasks": "Acciones abiertas"
+    },
+    "tabs": {
+      "details": "Detalles",
+      "contacts": "Contactos",
+      "activities": "Actividades",
+      "deals": "Oportunidades",
+      "notes": "Notas"
+    },
+    "recent": {
+      "title": "Histórico reciente",
+      "openAll": "Ver todo el histórico",
+      "emptyTitle": "Sin actividad todavía",
+      "emptyDescription": "Nada registrado con esta cuenta. Empieza con una llamada o un email.",
+      "truncated": "Se muestran {{shown}} de {{total}}. El resto está en «Actividades»."
+    },
+    "activities": {
+      "title": "Actividades de la empresa",
+      "create": "Crear actividad",
+      "error": "No se pudo cargar el histórico de la empresa.",
+      "retry": "Reintentar"
+    },
+    "contacts": {
+      "listLabel": "Contactos de la empresa",
+      "create": "Crear contacto",
+      "primary": "Principal",
+      "noRole": "Sin cargo registrado",
+      "noEmail": "Sin email",
+      "emptyTitle": "Aún no hay contactos",
+      "emptyDescription": "Los contactos creados para esta empresa aparecerán aquí.",
+      "error": "No se pudieron cargar los contactos.",
+      "retry": "Reintentar"
+    },
+    "deals": {
+      "emptyTitle": "Las oportunidades llegan con el pipeline",
+      "emptyDescription": "El endpoint de oportunidades todavía no existe: `GET /api/deals` devuelve 404. El pipeline muestra las etapas, vacías hasta que llegue.",
+      "openPipeline": "Ir al pipeline"
+    },
+    "notes": {
+      "emptyTitle": "Aún no hay notas",
+      "emptyDescription": "Esta cuenta no tiene notas guardadas. Cuando la API las traiga, se muestran aquí tal cual."
+    },
+    "pending": {
+      "badge": "Pendiente",
+      "note": "Aquí no se inventa nada: el endpoint todavía no está conectado."
+    },
+    "timeline": {
+      "title": "Histórico"
+    },
+    "actions": {
+      "edit": "Editar",
+      "more": "Más acciones",
+      "archive": "Archivar",
+      "restore": "Restaurar",
+      "merge": "Fusionar"
+    },
+    "archive": {
+      "title": "¿Archivar {{name}}?",
+      "description": "La empresa sale de las listas y sus contactos dejan de aparecer en el espacio de trabajo. Puedes restaurarla después.",
+      "confirm": "Archivar empresa",
+      "archiving": "Archivando…",
+      "done": "{{name}} archivada",
+      "error": "No se pudo archivar la empresa. Inténtalo de nuevo."
+    },
+    "restore": {
+      "done": "{{name}} restaurada",
+      "error": "No se pudo restaurar la empresa. Inténtalo de nuevo."
+    },
+    "merge": {
+      "title": "Fusionar otra empresa en {{name}}",
+      "description": "Los contactos, acciones y oportunidades pasan a {{name}}; la otra empresa queda archivada y no se puede volver a usar.",
+      "loserLabel": "Empresa a fusionar (id o dominio)",
+      "loserPlaceholder": "acme.es o 0193f2a1-…",
+      "keepNotes": "Conservar las notas de la otra empresa",
+      "confirmLabel": "Entiendo que la otra empresa quedará archivada y sus datos se moverán aquí.",
+      "submit": "Fusionar empresas",
+      "submitting": "Fusionando…",
+      "done": "{{records}} registros movidos desde {{name}}",
+      "alreadyMerged": "Esas empresas ya estaban fusionadas",
+      "error": "La fusión falló. No se cambió nada.",
+      "notFound": "Ninguna empresa coincide con ese id o dominio.",
+      "sameCompany": "Esa es esta misma empresa."
+    },
+    "facts": {
+      "title": "Datos de la empresa",
+      "legalName": "Razón social",
+      "website": "Sitio web",
+      "industry": "Sector",
+      "size": "Tamaño",
+      "city": "Ciudad",
+      "country": "País",
+      "phone": "Teléfono",
+      "address": "Dirección",
+      "postalCode": "Código postal",
+      "source": "Origen",
+      "empty": "Sin datos adicionales todavía."
+    }
+  },
+  "row": {
+    "actionsLabel": "Acciones de la empresa",
+    "actionsFor": "Acciones de {{name}}",
+    "prospect": "Marcar como prospecto",
+    "client": "Marcar como cliente",
+    "partner": "Marcar como socio",
+    "past": "Marcar como antiguo",
+    "other": "Marcar como otro",
+    "archive": "Archivar empresa",
+    "statusUpdated": "Estado actualizado",
+    "archived": "Empresa archivada"
+  }
+}

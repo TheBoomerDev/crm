@@ -1,0 +1,152 @@
+{
+  "title": "Usuarios",
+  "description": "Quién puede entrar al CRM, con qué rol y desde cuándo no accede.",
+  "actions": {
+    "new": "Nuevo usuario",
+    "edit": "Editar {{name}}",
+    "reset": "Resetear la contraseña de {{name}}",
+    "deactivate": "Desactivar {{name}}",
+    "activate": "Activar {{name}}",
+    "cannotDeactivateSelf": "No puedes desactivar tu propia cuenta"
+  },
+  "search": {
+    "label": "Buscar usuarios",
+    "placeholder": "Buscar por nombre, email o rol"
+  },
+  "table": {
+    "name": "Nombre",
+    "email": "Email",
+    "role": "Rol",
+    "status": "Estado",
+    "lastLogin": "Último acceso",
+    "actions": "Acciones",
+    "never": "Nunca",
+    "you": "(tú)",
+    "count": "Mostrando {{shown}} de {{total}}"
+  },
+  "role": {
+    "admin": "Administrador",
+    "member": "Miembro"
+  },
+  "status": {
+    "active": "Activo",
+    "inactive": "Inactivo"
+  },
+  "pagination": {
+    "summary_one": "{{count}} usuario en total",
+    "summary_other": "{{count}} usuarios en total",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "empty": {
+    "title": "Aún no hay usuarios",
+    "description": "Crea la primera cuenta para que alguien más pueda trabajar en el CRM.",
+    "action": "Crear el primero"
+  },
+  "noResults": {
+    "title": "Ningún usuario coincide",
+    "description": "Prueba con otra parte del nombre, del email o del rol.",
+    "action": "Limpiar la búsqueda"
+  },
+  "error": {
+    "list": "No se pudo cargar la lista de usuarios.",
+    "unauthorized": "Tu sesión caducó. Vuelve a entrar para continuar.",
+    "forbidden": "Solo un administrador puede gestionar usuarios."
+  },
+  "forbidden": {
+    "title": "Solo administradores",
+    "description": "Esta sección gestiona las cuentas del espacio de trabajo. Pide a un administrador que cambie tu rol si necesitas entrar.",
+    "back": "Volver a ajustes"
+  },
+  "toast": {
+    "created": "{{name}} ya tiene cuenta",
+    "updated": "{{name}} actualizado",
+    "reset": "Contraseña de {{name}} reseteada",
+    "activated": "{{name}} puede volver a entrar",
+    "deactivated": "{{name}} ya no puede entrar"
+  },
+  "temporary": {
+    "warning": "Cópiala ahora: no se vuelve a mostrar. Si se pierde, habrá que resetearla otra vez.",
+    "copy": "Copiar contraseña",
+    "copied": "Copiada",
+    "copyFailed": "Copia manual: selecciona el texto de la contraseña",
+    "done": "Hecho"
+  },
+  "kind": {
+    "human": "Persona",
+    "agent": "Agente IA"
+  },
+  "agentKeys": {
+    "title": "API keys del agente",
+    "manageFor": "Gestionar credenciales de {{name}}",
+    "name": "Nombre de la credencial",
+    "create": "Crear API key",
+    "oneTime": "Copia esta credencial ahora. No volverá a mostrarse.",
+    "copy": "Copiar",
+    "allowWrite": "Permitir modificar datos del CRM",
+    "scopesReadOnly": "Las credenciales nuevas son de solo lectura por defecto.",
+    "storageNote": "Solo se guardan el prefijo y el hash; el secreto no se registra ni se puede recuperar.",
+    "revoke": "Revocar",
+    "revoked": "revocada",
+    "error": "No se pudieron cargar o modificar las credenciales.",
+    "copied": "Credencial copiada",
+    "done": "Hecho"
+  },
+  "form": {
+    "title": "Nuevo usuario",
+    "description": "La cuenta entra con el rol que elijas. Si no escribes contraseña, se genera una temporal de un solo uso.",
+    "editTitle": "Editar usuario",
+    "editDescription": "Nombre y rol. El email identifica la cuenta y no se cambia desde aquí.",
+    "nameLabel": "Nombre",
+    "emailLabel": "Email",
+    "emailLocked": "El email identifica la cuenta y no se edita.",
+    "kindLabel": "Tipo de cuenta",
+    "kindHint": {
+      "human": "Cuenta de acceso normal al CRM.",
+      "agent": "Identidad para agentes MCP; no tiene contraseña ni acceso de administrador."
+    },
+    "roleLabel": "Rol",
+    "roleHint": "Un administrador gestiona usuarios y ajustes; un miembro usa el CRM.",
+    "passwordLabel": "Contraseña inicial",
+    "optional": "(opcional)",
+    "generate": "Generar",
+    "passwordHint": "Se enviará tal cual. Mínimo 12 caracteres.",
+    "passwordEmptyHint": "Déjala vacía para que el servidor genere una temporal y te la muestre una vez.",
+    "submit": "Crear usuario",
+    "submitting": "Creando…",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando…",
+    "createdTitle": "Usuario creado",
+    "createdDescription": "Guarda esta contraseña temporal antes de cerrar: el usuario tendrá que cambiarla al entrar.",
+    "errors": {
+      "nameRequired": "Escribe el nombre.",
+      "nameTooLong": "El nombre no puede pasar de 120 caracteres.",
+      "emailTooLong": "El email no puede pasar de 254 caracteres.",
+      "emailRequired": "Escribe el email de la cuenta.",
+      "emailInvalid": "Escribe un email válido.",
+      "passwordTooShort": "La contraseña necesita al menos 12 caracteres.",
+      "generic": "No se pudo crear el usuario.",
+      "updateFailed": "No se pudo guardar el usuario."
+    }
+  },
+  "reset": {
+    "title": "Resetear la contraseña",
+    "description": "Se generará una contraseña temporal nueva para {{name}} y se cerrarán sus sesiones abiertas.",
+    "sessions": "Al resetear, cualquier sesión abierta de esa cuenta deja de valer de inmediato.",
+    "confirm": "Resetear",
+    "resetting": "Reseteando…",
+    "doneTitle": "Contraseña temporal",
+    "doneDescription": "Entrega esta contraseña a {{name}} por un canal seguro.",
+    "error": "No se pudo resetear la contraseña."
+  },
+  "statusDialog": {
+    "activateTitle": "Activar usuario",
+    "activateDescription": "{{name}} podrá volver a iniciar sesión con su contraseña actual.",
+    "deactivateTitle": "Desactivar usuario",
+    "deactivateDescription": "{{name}} dejará de poder entrar y se cerrarán sus sesiones. Su histórico se conserva.",
+    "confirmActivate": "Activar",
+    "confirmDeactivate": "Desactivar",
+    "working": "Guardando…",
+    "error": "No se pudo cambiar el estado del usuario."
+  }
+}

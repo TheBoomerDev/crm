@@ -1,0 +1,231 @@
+{
+  "title": "Contactos",
+  "description": "Las personas con las que hablas y la empresa a la que pertenecen.",
+  "searchPlaceholder": "Buscar por nombre o email",
+  "actions": {
+    "new": "Nuevo contacto"
+  },
+  "filters": {
+    "status": "Estado",
+    "allStatuses": "Cualquier estado",
+    "role": "Papel",
+    "allRoles": "Cualquier papel",
+    "company": "Empresa",
+    "companyPlaceholder": "Buscar una empresa",
+    "chip": {
+      "q": "Búsqueda: {{value}}",
+      "status": "Estado: {{value}}",
+      "role": "Papel: {{value}}",
+      "company": "Empresa: {{value}}"
+    },
+    "remove": "Quitar filtro: {{label}}",
+    "clear": "Limpiar filtros"
+  },
+  "empty": {
+    "title": "Aún no hay contactos",
+    "description": "Los contactos suelen llegar con una empresa o con una importación.",
+    "action": "Crear contacto"
+  },
+  "noResults": {
+    "title": "Ningún contacto coincide con estos filtros",
+    "description": "Quita un filtro o busca otro nombre u email."
+  },
+  "columns": {
+    "name": "Nombre",
+    "company": "Empresa",
+    "jobTitle": "Cargo",
+    "email": "Email",
+    "status": "Estado",
+    "phone": "Teléfono"
+  },
+  "badges": {
+    "primary": "Principal",
+    "archived": "Archivado"
+  },
+  "status": {
+    "active": "Activo",
+    "left": "Ya no está en la empresa",
+    "do_not_contact": "No contactar"
+  },
+  "role": {
+    "decision_maker": "Decide",
+    "champion": "Defiende la propuesta",
+    "influencer": "Influye",
+    "gatekeeper": "Filtra el acceso",
+    "user": "Usuario",
+    "other": "Otro"
+  },
+  "company": {
+    "open": "Abrir empresa"
+  },
+  "cards": {
+    "noJobTitle": "Sin cargo registrado",
+    "noCompany": "Sin empresa",
+    "noEmail": "Sin email",
+    "noPhone": "Sin teléfono"
+  },
+  "pagination": {
+    "summary": "{{total}} contactos",
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "error": {
+    "description": "La API no respondió. Comprueba la conexión e inténtalo de nuevo.",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a entrar para seguir trabajando."
+  },
+  "form": {
+    "title": "Nuevo contacto",
+    "description": "Nombre y email son obligatorios; el resto se puede completar después desde la ficha.",
+    "editTitle": "Editar contacto",
+    "editDescription": "Los cambios afectan a toda la ficha, incluida la empresa enlazada y el email que se usa para deduplicar.",
+    "firstNameLabel": "Nombre",
+    "firstNamePlaceholder": "Marta",
+    "lastNameLabel": "Apellidos",
+    "lastNamePlaceholder": "Ruiz",
+    "emailLabel": "Email",
+    "emailPlaceholder": "marta.ruiz@acme.es",
+    "jobTitleLabel": "Cargo",
+    "jobTitlePlaceholder": "Directora de Operaciones",
+    "phoneLabel": "Teléfono",
+    "phonePlaceholder": "+34 600 000 000",
+    "mobileLabel": "Móvil",
+    "mobilePlaceholder": "+34 600 000 001",
+    "secondaryEmailsLabel": "Otros emails",
+    "secondaryEmailsPlaceholder": "otro@empresa.es, o uno por línea",
+    "linkedinLabel": "LinkedIn",
+    "linkedinPlaceholder": "https://www.linkedin.com/in/…",
+    "companyLabel": "Empresa",
+    "companyPlaceholder": "Buscar por nombre o dominio",
+    "companyNoResults": "Ninguna empresa coincide con esa búsqueda.",
+    "companyClear": "Quitar empresa",
+    "roleLabel": "Papel en la compra",
+    "roleEmpty": "Sin definir",
+    "statusLabel": "Estado",
+    "optional": "Opcional",
+    "submit": "Crear contacto",
+    "submitting": "Creando…",
+    "created": "{{name}} creado",
+    "saveChanges": "Guardar cambios",
+    "saving": "Guardando…",
+    "updated": "{{name}} actualizado",
+    "errors": {
+      "firstNameRequired": "El nombre es obligatorio.",
+      "firstNameTooLong": "El nombre no puede superar los 80 caracteres.",
+      "lastNameRequired": "Los apellidos son obligatorios.",
+      "lastNameTooLong": "Los apellidos no pueden superar los 120 caracteres.",
+      "emailRequired": "El email es obligatorio.",
+      "emailInvalid": "Introduce un email como marta.ruiz@acme.es.",
+      "emailTooLong": "El email no puede superar los 254 caracteres.",
+      "jobTitleTooLong": "El cargo no puede superar los 120 caracteres.",
+      "phoneTooLong": "El teléfono no puede superar los 40 caracteres.",
+      "secondaryEmailsTooLong": "La lista de emails secundarios es demasiado larga.",
+      "secondaryEmailInvalid": "Revisa los emails secundarios; puedes separarlos con comas o saltos de línea.",
+      "linkedinTooLong": "La URL de LinkedIn no puede superar los 255 caracteres.",
+      "conflict": "Ya hay otro contacto con ese email.",
+      "conflictCompany": "Abrir la empresa del contacto que ya lo tiene: {{name}}",
+      "generic": "No se pudo crear el contacto. Inténtalo de nuevo.",
+      "updateFailed": "No se pudo actualizar el contacto. Inténtalo de nuevo."
+    }
+  },
+  "detail": {
+    "back": "Volver a contactos",
+    "meta": {
+      "created": "Creado el {{date}}",
+      "updated": "Actualizado el {{date}}",
+      "archived": "Archivado el {{date}}"
+    },
+    "notFound": {
+      "code": "404",
+      "title": "Este contacto no existe",
+      "description": "Puede que el enlace sea antiguo o que el contacto se haya borrado.",
+      "action": "Volver a contactos"
+    },
+    "error": {
+      "title": "No se pudo cargar el contacto",
+      "description": "La API no respondió. Comprueba la conexión e inténtalo de nuevo.",
+      "retry": "Reintentar"
+    },
+    "channels": {
+      "title": "Canales",
+      "email": "Email",
+      "secondaryEmail": "Otros emails",
+      "phone": "Teléfono",
+      "mobile": "Móvil",
+      "linkedin": "LinkedIn",
+      "noEmail": "Sin email registrado",
+      "noPhone": "Sin teléfono registrado",
+      "noLinkedin": "Sin LinkedIn registrado",
+      "add": "Añadir canal"
+    },
+    "tabs": {
+      "summary": "Resumen",
+      "channels": "Canales",
+      "activity": "Actividad",
+      "notes": "Notas"
+    },
+    "summary": {
+      "title": "Ficha",
+      "jobTitle": "Cargo",
+      "company": "Empresa",
+      "owner": "Propietario",
+      "status": "Estado",
+      "tags": "Etiquetas",
+      "noTags": "Sin etiquetas"
+    },
+    "notes": {
+      "title": "Notas",
+      "add": "Añadir nota",
+      "addTitle": "Añadir nota",
+      "addDescription": "La nota se añadirá al final de las notas existentes.",
+      "noteLabel": "Nota",
+      "noteRequired": "Escribe una nota antes de guardar.",
+      "save": "Guardar nota",
+      "saving": "Guardando…",
+      "added": "Nota añadida",
+      "addFailed": "No se pudo guardar la nota. Inténtalo de nuevo.",
+      "metaTitle": "Metadatos",
+      "source": "Fuente",
+      "locale": "Idioma",
+      "updatedBy": "Actualizado por",
+      "emptyTitle": "Sin notas ni metadatos",
+      "emptyDescription": "Este contacto no trae notas, fuente ni identificadores externos."
+    },
+    "company": {
+      "title": "Empresa",
+      "none": "Sin empresa enlazada",
+      "noneHint": "Edita el contacto para enlazarlo a una cuenta."
+    },
+    "timeline": {
+      "title": "Historial",
+      "add": "Crear actividad"
+    },
+    "actions": {
+      "edit": "Editar",
+      "more": "Más acciones",
+      "archive": "Archivar",
+      "restore": "Restaurar"
+    },
+    "archive": {
+      "title": "¿Archivar a {{name}}?",
+      "description": "El contacto sale de las listas y deja de aparecer en las búsquedas. Puedes restaurarlo después.",
+      "confirm": "Archivar contacto",
+      "archiving": "Archivando…",
+      "done": "{{name}} archivado",
+      "error": "No se pudo archivar el contacto. Inténtalo de nuevo."
+    },
+    "restore": {
+      "done": "{{name}} restaurado",
+      "error": "No se pudo restaurar el contacto. Si otro contacto tomó su email, resuelve antes el duplicado."
+    }
+  },
+  "row": {
+    "actionsLabel": "Acciones del contacto",
+    "actionsFor": "Acciones de {{name}}",
+    "markActive": "Marcar como activo",
+    "markDoNotContact": "No contactar",
+    "markLeft": "Marcar como baja",
+    "archive": "Archivar contacto",
+    "statusUpdated": "Estado actualizado",
+    "archived": "Contacto archivado"
+  }
+}

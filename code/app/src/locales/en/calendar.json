@@ -1,0 +1,95 @@
+{
+  "title": "Month calendar",
+  "description": "Everything scheduled for the month, in a seven-column grid.",
+  "today": "Today",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "monthSelect": "Month",
+  "yearSelect": "Year",
+  "counters": {
+    "label": "Month counters",
+    "open": "Open",
+    "overdue": "Overdue",
+    "doneThisMonth": "Done this month"
+  },
+  "grid": {
+    "label": "Calendar for {{month}}",
+    "cell": "{{date}} — {{count}} events",
+    "cellEmpty": "{{date}} — no events",
+    "hidden": "{{count}} more",
+    "loading": "Loading the month"
+  },
+  "event": {
+    "utc": "{{time}} UTC",
+    "kind": {
+      "task": "Action",
+      "interaction": "Interaction"
+    },
+    "type": {
+      "call": "Call",
+      "email": "Email",
+      "meeting": "Meeting",
+      "visit": "Visit",
+      "whatsapp": "WhatsApp",
+      "note": "Note",
+      "other": "Other"
+    },
+    "priority": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High"
+    },
+    "status": {
+      "open": "Open",
+      "done": "Done",
+      "cancelled": "Cancelled"
+    },
+    "open": "Open details"
+  },
+  "agenda": {
+    "label": "Month agenda",
+    "count_one": "{{count}} event",
+    "count_other": "{{count}} events",
+    "empty": "No day this month has events."
+  },
+  "empty": {
+    "title": "Nothing scheduled this month",
+    "description": "The calendar fills up as you add actions. Start with a call or a follow-up.",
+    "action": "Create action"
+  },
+  "error": {
+    "title": "The calendar could not be loaded",
+    "description": "The server did not answer. Try again in a moment.",
+    "unauthorized": "Your session expired. Sign in again to see the month."
+  },
+  "dayPanel": {
+    "title": "Selected day",
+    "close": "Close the day panel",
+    "empty": "Nothing scheduled this day",
+    "emptyTitle": "Nothing scheduled this day",
+    "emptyDescription": "Create an action for this day or pick another one in the grid.",
+    "count_one": "{{count}} event",
+    "count_other": "{{count}} events",
+    "create": "Create action",
+    "createForDay": "Create action for this day",
+    "noCompany": "No company",
+    "outcomeLabel": "Outcome",
+    "outcomePlaceholder": "What came out of it (optional)",
+    "newDateLabel": "New date and time",
+    "reasonLabel": "Cancellation reason",
+    "cancelHint": "The reason is kept in the history and cancelling cannot be undone.",
+    "dismiss": "Dismiss",
+    "completed": "Action completed",
+    "rescheduled": "Action rescheduled",
+    "cancelled": "Action cancelled",
+    "actions": {
+      "complete": "Complete",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel",
+      "cancelConfirm": "Confirm cancellation",
+      "edit": "Edit",
+      "confirmComplete": "Confirm completion",
+      "confirmReschedule": "Confirm new date"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Ajustes",
+  "description": "Tu perfil, tus preferencias y las cuentas del espacio de trabajo.",
+  "tabs": {
+    "profile": "Perfil",
+    "preferences": "Preferencias",
+    "users": "Usuarios"
+  },
+  "profile": {
+    "title": "Perfil",
+    "description": "Tu cuenta: nombre, email, rol, idioma, tema y contraseña.",
+    "role": "Rol"
+  },
+  "preferences": {
+    "title": "Preferencias",
+    "description": "El idioma y el tema se aplican al instante y se guardan en tu cuenta.",
+    "language": "Idioma",
+    "theme": "Tema",
+    "saved": "Preferencias guardadas",
+    "hint": "El tema sigue al sistema por defecto."
+  },
+  "users": {
+    "title": "Usuarios",
+    "description": "Altas, roles, reseteo de contraseña y bajas. Solo administradores."
+  },
+  "appearance": {
+    "title": "Apariencia",
+    "description": "El idioma y el tema se aplican en este navegador y se sincronizan con tu usuario al entrar."
+  }
+}

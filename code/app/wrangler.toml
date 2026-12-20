@@ -1,0 +1,20 @@
+# Configuración de Cloudflare Pages para el front del CRM.
+#
+# El SPA se sirve desde Pages y la API vive en el binario Rust de Coolify; el
+# puente es `functions/api/[[path]].js`. La URL del backend va AQUÍ (pública, no
+# es un secreto): `wrangler pages deploy` reescribe la configuración del proyecto
+# y borra las env_vars puestas por API, así que una variable solo de dashboard
+# desaparece en el siguiente despliegue (pasó: /api/meta devolvía 500
+# api_origin_missing).
+#
+# El fallback de rutas profundas (/companies/<id>) NO se hace con `_redirects`:
+# la regla `/* /index.html 200` la marca wrangler como bucle infinito (el destino
+# también casa con el patrón) y la ignora. Se activa con
+# `not_found_handling = "single-page-application"` en la configuración de
+# despliegue del proyecto (ver scripts y docs/LIMPIEZA_DATOS.md §6).
+name = "crm"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-27"
+
+[vars]
+API_ORIGIN = "https://crm-api.cargoffer.com"

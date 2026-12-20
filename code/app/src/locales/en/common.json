@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "CRM"
+  },
+  "actions": {
+    "create": "Create",
+    "cancel": "Cancel",
+    "save": "Save preferences",
+    "search": "Search",
+    "close": "Close",
+    "openMenu": "Open menu"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "primaryNavigation": "Main navigation"
+  },
+  "search": {
+    "title": "Search",
+    "description": "Companies, contacts and actions in one place.",
+    "placeholder": "Search companies, contacts and actions",
+    "hint": "Enter opens the company · arrows move the selection",
+    "minChars": "Type at least two characters to search.",
+    "noResults": "No company matches “{{query}}”.",
+    "searching": "Searching…",
+    "escapeKey": "Esc",
+    "shortcut": "⌘K"
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Español",
+    "changed": "Language updated"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "description": "This view fills up as you add data."
+  },
+  "notice": {
+    "notWired": "This action arrives with the API connection."
+  },
+  "table": {
+    "loading": "Loading results",
+    "errorTitle": "The list could not be loaded",
+    "retry": "Retry",
+    "selectAll": "Select all rows",
+    "selectRow": "Select row",
+    "rowActions": "Row actions"
+  },
+  "pipeline": {
+    "title": "Pipeline",
+    "description": "Deals by stage. Drag a card or use its selector to move it; the stage change is logged.",
+    "emptyColumn": "No deals in this stage",
+    "empty": "No deals yet. Add a company and open its first opportunity.",
+    "emptyTitle": "No deals yet",
+    "groupByLine": "Group by business line",
+    "stages": {
+      "new": "New",
+      "contacted": "Contacted",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "won": "Won",
+      "lost": "Lost"
+    },
+    "actions": {
+      "create": "New opportunity"
+    },
+    "column": {
+      "value": "Value by currency"
+    },
+    "card": {
+      "aria": "{{title}}, at {{company}}",
+      "probability": "{{value}}%",
+      "overdue": "Overdue",
+      "noNextAction": "No next action",
+      "noValue": "No amount",
+      "noCompany": "Company unavailable",
+      "noBusinessLine": "No business line",
+      "lostReason": "Reason",
+      "moveTo": "Move to another stage",
+      "moved": "“{{title}}” moved to {{stage}}"
+    },
+    "errors": {
+      "moveTitle": "The deal could not be moved",
+      "moveDescription": "The change was not saved and the previous stage has been restored.",
+      "moveRuleViolation": "The server rejected the change. Check the reason or the deal data."
+    },
+    "lost": {
+      "title": "Mark as lost",
+      "description": "“{{title}}” will move to Lost. The reason is required and is kept in the history.",
+      "reasonLabel": "Reason for losing it",
+      "reasonPlaceholder": "Price, competitor, no budget…",
+      "reasonHint": "The reason cannot be empty: the server rejects the change without it.",
+      "confirm": "Mark as lost",
+      "confirming": "Saving…"
+    },
+    "form": {
+      "title": "New opportunity",
+      "description": "Only the title, the company and the business line are required.",
+      "fields": {
+        "title": "Title",
+        "company": "Company",
+        "businessLine": "Business line",
+        "stage": "Stage",
+        "value": "Amount",
+        "currency": "Currency",
+        "probability": "Probability",
+        "expectedClose": "Expected close",
+        "source": "Source",
+        "notes": "Notes"
+      },
+      "placeholders": {
+        "title": "Route planning rollout in Valencia",
+        "company": "Search company",
+        "value": "14500.00",
+        "probability": "0-100",
+        "source": "Referral, trade fair, website…",
+        "notes": "Context, requirements, next step…"
+      },
+      "hints": {
+        "value": "Exact decimal, up to two places: “14500.00”."
+      },
+      "errors": {
+        "titleRequired": "The title is required.",
+        "titleTooLong": "The title cannot exceed 160 characters.",
+        "companyRequired": "Choose a company.",
+        "lineRequired": "Choose a business line.",
+        "valueInvalid": "Invalid amount: use a number with up to two decimals.",
+        "probabilityInvalid": "Probability must be an integer between 0 and 100.",
+        "notesTooLong": "Notes cannot exceed 2000 characters.",
+        "linesUnavailable": "The business lines could not be loaded.",
+        "ruleViolation": "The server rejected the deal: check the data.",
+        "createFailed": "The opportunity could not be created. Try again."
+      },
+      "submit": "Create opportunity",
+      "submitting": "Creating…",
+      "created": "Opportunity created",
+      "createdDescription": "“{{title}}” is now on the board."
+    },
+    "detail": {
+      "back": "Back to the pipeline",
+      "openBoard": "Open the board",
+      "openCompany": "View company",
+      "noCompany": "Company unavailable",
+      "notFoundTitle": "This opportunity does not exist",
+      "notFoundDescription": "It may have been deleted or the link may be old.",
+      "errorTitle": "The opportunity could not be loaded",
+      "errorDescription": "The API did not respond. Try again.",
+      "fields": {
+        "value": "Amount",
+        "probability": "Probability",
+        "expectedClose": "Expected close",
+        "closedAt": "Closed",
+        "source": "Source",
+        "created": "Created",
+        "updated": "Updated",
+        "lostReason": "Lost reason"
+      },
+      "nextAction": {
+        "title": "Next action",
+        "due": "Due",
+        "none": "No next action",
+        "noneDescription": "There is no open action for this opportunity."
+      },
+      "notes": {
+        "title": "Notes",
+        "empty": "No notes."
+      },
+      "history": {
+        "title": "Stage history",
+        "empty": "No stage changes yet."
+      },
+      "activities": {
+        "title": "Activities",
+        "empty": "No activities recorded."
+      }
+    },
+    "error": {
+      "title": "The pipeline could not be loaded",
+      "description": "The API did not respond. Check the connection and try again.",
+      "notAvailableTitle": "The pipeline is not available yet",
+      "notAvailableDescription": "This server does not answer on /api/pipeline yet. The board will fill as soon as the deals API is deployed.",
+      "retry": "Retry"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This page does not exist",
+    "description": "The link may be old or the record was archived.",
+    "action": "Back to the dashboard"
+  },
+  "picker": {
+    "placeholder": "Select…",
+    "searchPlaceholder": "Search by name",
+    "searching": "Searching…",
+    "minChars": "Type at least two characters to search.",
+    "noResults": "Nothing matches “{{query}}”.",
+    "error": "The search did not respond. Try again.",
+    "clear": "Clear the selection",
+    "createCompany": "Create “{{name}}”",
+    "createTitle": "Create the company “{{name}}”?",
+    "createDescription": "No company with that name came back. A new one will be created: if it was a typo, cancel and search again.",
+    "createConfirm": "Create company",
+    "creating": "Creating…",
+    "createFailed": "The company could not be created. Try again.",
+    "sessionExpired": "Your session expired. Sign in again to keep working."
+  },
+  "timeline": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "empty": "No activity recorded yet",
+    "emptyHint": "Interactions and actions for this record will show up here.",
+    "error": "The history could not be loaded.",
+    "loadMore": "Show more",
+    "loadingMore": "Loading…",
+    "loadMoreError": "The next page could not be loaded."
+  },
+  "rowActions": "Row actions",
+  "refresh": "Refresh"
+}

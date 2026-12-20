@@ -1,0 +1,228 @@
+{
+  "app": {
+    "name": "CRM"
+  },
+  "actions": {
+    "create": "Crear",
+    "cancel": "Cancelar",
+    "save": "Guardar preferencias",
+    "search": "Buscar",
+    "close": "Cerrar",
+    "openMenu": "Abrir menú"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido",
+    "primaryNavigation": "Navegación principal"
+  },
+  "search": {
+    "title": "Buscar",
+    "description": "Empresas, contactos y acciones en un solo sitio.",
+    "placeholder": "Buscar empresas, contactos y acciones",
+    "hint": "Enter abre la empresa · las flechas mueven la selección",
+    "minChars": "Escribe al menos dos caracteres para buscar.",
+    "noResults": "Ninguna empresa coincide con «{{query}}».",
+    "searching": "Buscando…",
+    "escapeKey": "Esc",
+    "shortcut": "⌘K"
+  },
+  "breadcrumb": {
+    "label": "Ruta de navegación"
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "es": "Español",
+    "changed": "Idioma actualizado"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "empty": {
+    "title": "Aún no hay nada",
+    "description": "Esta vista se llena a medida que añades datos."
+  },
+  "notice": {
+    "notWired": "Esta acción llega con la conexión a la API."
+  },
+  "table": {
+    "loading": "Cargando resultados",
+    "errorTitle": "No se pudo cargar la lista",
+    "retry": "Reintentar",
+    "selectAll": "Seleccionar todas las filas",
+    "selectRow": "Seleccionar fila",
+    "rowActions": "Acciones de la fila"
+  },
+  "pipeline": {
+    "title": "Pipeline",
+    "description": "Oportunidades por etapa. Arrastra una tarjeta o usa su selector para moverla; el cambio queda registrado.",
+    "emptyColumn": "Sin oportunidades en esta etapa",
+    "empty": "Sin oportunidades todavía. Crea una empresa y abre su primera oportunidad.",
+    "emptyTitle": "Todavía no hay oportunidades",
+    "groupByLine": "Agrupar por línea de negocio",
+    "stages": {
+      "new": "Nueva",
+      "contacted": "Contactada",
+      "qualified": "Cualificada",
+      "proposal": "Propuesta",
+      "won": "Ganada",
+      "lost": "Perdida"
+    },
+    "actions": {
+      "create": "Nueva oportunidad"
+    },
+    "column": {
+      "value": "Valor por moneda"
+    },
+    "card": {
+      "aria": "{{title}}, de {{company}}",
+      "probability": "{{value}} %",
+      "overdue": "Vencida",
+      "noNextAction": "Sin próxima acción",
+      "noValue": "Sin importe",
+      "noCompany": "Empresa no disponible",
+      "noBusinessLine": "Sin línea de negocio",
+      "lostReason": "Motivo",
+      "moveTo": "Mover a otra etapa",
+      "moved": "«{{title}}» movida a {{stage}}"
+    },
+    "errors": {
+      "moveTitle": "No se pudo mover la oportunidad",
+      "moveDescription": "El cambio no se guardó y se ha restaurado la etapa anterior.",
+      "moveRuleViolation": "El servidor rechazó el cambio. Revisa el motivo o los datos de la oportunidad."
+    },
+    "lost": {
+      "title": "Marcar como perdida",
+      "description": "«{{title}}» pasará a Perdida. El motivo es obligatorio y queda en el historial.",
+      "reasonLabel": "Motivo de la pérdida",
+      "reasonPlaceholder": "Precio, competencia, sin presupuesto…",
+      "reasonHint": "El motivo no puede quedar vacío: el servidor rechaza el cambio sin él.",
+      "confirm": "Marcar como perdida",
+      "confirming": "Guardando…"
+    },
+    "form": {
+      "title": "Nueva oportunidad",
+      "description": "Solo el título, la empresa y la línea de negocio son obligatorios.",
+      "fields": {
+        "title": "Título",
+        "company": "Empresa",
+        "businessLine": "Línea de negocio",
+        "stage": "Etapa",
+        "value": "Importe",
+        "currency": "Moneda",
+        "probability": "Probabilidad",
+        "expectedClose": "Cierre previsto",
+        "source": "Origen",
+        "notes": "Notas"
+      },
+      "placeholders": {
+        "title": "Implantación de rutas en Valencia",
+        "company": "Buscar empresa",
+        "value": "14500.00",
+        "probability": "0-100",
+        "source": "Referido, feria, web…",
+        "notes": "Contexto, requisitos, siguiente paso…"
+      },
+      "hints": {
+        "value": "Decimal exacto, con hasta dos cifras: «14500.00»."
+      },
+      "errors": {
+        "titleRequired": "El título es obligatorio.",
+        "titleTooLong": "El título no puede superar los 160 caracteres.",
+        "companyRequired": "Elige una empresa.",
+        "lineRequired": "Elige una línea de negocio.",
+        "valueInvalid": "Importe no válido: usa un número con hasta dos decimales.",
+        "probabilityInvalid": "La probabilidad debe ser un entero entre 0 y 100.",
+        "notesTooLong": "Las notas no pueden superar los 2000 caracteres.",
+        "linesUnavailable": "No se pudieron cargar las líneas de negocio.",
+        "ruleViolation": "El servidor rechazó el alta: revisa los datos.",
+        "createFailed": "No se pudo crear la oportunidad. Inténtalo de nuevo."
+      },
+      "submit": "Crear oportunidad",
+      "submitting": "Creando…",
+      "created": "Oportunidad creada",
+      "createdDescription": "«{{title}}» ya está en el tablero."
+    },
+    "detail": {
+      "back": "Volver al pipeline",
+      "openBoard": "Abrir el tablero",
+      "openCompany": "Ver empresa",
+      "noCompany": "Empresa no disponible",
+      "notFoundTitle": "Esta oportunidad no existe",
+      "notFoundDescription": "Puede que se haya borrado o que el enlace sea antiguo.",
+      "errorTitle": "No se pudo cargar la oportunidad",
+      "errorDescription": "La API no respondió. Inténtalo de nuevo.",
+      "fields": {
+        "value": "Importe",
+        "probability": "Probabilidad",
+        "expectedClose": "Cierre previsto",
+        "closedAt": "Cerrada",
+        "source": "Origen",
+        "created": "Creada",
+        "updated": "Actualizada",
+        "lostReason": "Motivo de pérdida"
+      },
+      "nextAction": {
+        "title": "Próxima acción",
+        "due": "Vence",
+        "none": "Sin próxima acción",
+        "noneDescription": "No hay ninguna acción abierta para esta oportunidad."
+      },
+      "notes": {
+        "title": "Notas",
+        "empty": "Sin notas."
+      },
+      "history": {
+        "title": "Historial de etapas",
+        "empty": "Todavía no hay cambios de etapa."
+      },
+      "activities": {
+        "title": "Actividades",
+        "empty": "Sin actividades registradas."
+      }
+    },
+    "error": {
+      "title": "No se pudo cargar el pipeline",
+      "description": "La API no respondió. Revisa la conexión y vuelve a intentarlo.",
+      "notAvailableTitle": "El pipeline aún no está disponible",
+      "notAvailableDescription": "Este servidor todavía no responde en /api/pipeline. El tablero se llenará en cuanto la API de oportunidades esté desplegada.",
+      "retry": "Reintentar"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Esta página no existe",
+    "description": "El enlace puede ser antiguo o el registro está archivado.",
+    "action": "Volver al panel"
+  },
+  "picker": {
+    "placeholder": "Seleccionar…",
+    "searchPlaceholder": "Buscar por nombre",
+    "searching": "Buscando…",
+    "minChars": "Escribe al menos dos caracteres para buscar.",
+    "noResults": "Nada coincide con «{{query}}».",
+    "error": "La búsqueda no respondió. Inténtalo de nuevo.",
+    "clear": "Quitar la selección",
+    "createCompany": "Crear «{{name}}»",
+    "createTitle": "¿Crear la empresa «{{name}}»?",
+    "createDescription": "No hay ninguna empresa con ese nombre en los resultados. Se creará una nueva: si era un error de escritura, cancela y busca otra vez.",
+    "createConfirm": "Crear empresa",
+    "creating": "Creando…",
+    "createFailed": "No se pudo crear la empresa. Inténtalo de nuevo.",
+    "sessionExpired": "Tu sesión ha caducado. Vuelve a entrar para seguir trabajando."
+  },
+  "timeline": {
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "empty": "Sin actividad registrada todavía",
+    "emptyHint": "Las interacciones y las acciones de esta ficha aparecerán aquí.",
+    "error": "No se pudo cargar el histórico.",
+    "loadMore": "Ver más",
+    "loadingMore": "Cargando…",
+    "loadMoreError": "No se pudo cargar la siguiente página."
+  },
+  "rowActions": "Acciones de la fila",
+  "refresh": "Actualizar"
+}

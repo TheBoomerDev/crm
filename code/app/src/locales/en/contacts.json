@@ -1,0 +1,231 @@
+{
+  "title": "Contacts",
+  "description": "People you talk to, with the company they belong to.",
+  "searchPlaceholder": "Search by name or email",
+  "actions": {
+    "new": "New contact"
+  },
+  "filters": {
+    "status": "Status",
+    "allStatuses": "Any status",
+    "role": "Role",
+    "allRoles": "Any role",
+    "company": "Company",
+    "companyPlaceholder": "Search a company",
+    "chip": {
+      "q": "Search: {{value}}",
+      "status": "Status: {{value}}",
+      "role": "Role: {{value}}",
+      "company": "Company: {{value}}"
+    },
+    "remove": "Remove filter: {{label}}",
+    "clear": "Clear filters"
+  },
+  "empty": {
+    "title": "No contacts yet",
+    "description": "Contacts usually arrive with a company or an import.",
+    "action": "Create contact"
+  },
+  "noResults": {
+    "title": "No contact matches these filters",
+    "description": "Remove a filter or search for another name or email."
+  },
+  "columns": {
+    "name": "Name",
+    "company": "Company",
+    "jobTitle": "Role",
+    "email": "Email",
+    "status": "Status",
+    "phone": "Phone"
+  },
+  "badges": {
+    "primary": "Primary",
+    "archived": "Archived"
+  },
+  "status": {
+    "active": "Active",
+    "left": "Left the company",
+    "do_not_contact": "Do not contact"
+  },
+  "role": {
+    "decision_maker": "Decision maker",
+    "champion": "Champion",
+    "influencer": "Influencer",
+    "gatekeeper": "Gatekeeper",
+    "user": "User",
+    "other": "Other"
+  },
+  "company": {
+    "open": "Open company"
+  },
+  "cards": {
+    "noJobTitle": "No role on file",
+    "noCompany": "No company",
+    "noEmail": "No email",
+    "noPhone": "No phone"
+  },
+  "pagination": {
+    "summary": "{{total}} contacts",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "error": {
+    "description": "The API did not answer. Check the connection and try again.",
+    "unauthorized": "Your session expired. Sign in again to keep working."
+  },
+  "form": {
+    "title": "New contact",
+    "description": "Name and email are required; the rest can be filled in later from the contact page.",
+    "editTitle": "Edit contact",
+    "editDescription": "Changes apply to the whole record, including the company link and the email used to deduplicate.",
+    "firstNameLabel": "First name",
+    "firstNamePlaceholder": "Marta",
+    "lastNameLabel": "Last name",
+    "lastNamePlaceholder": "Ruiz",
+    "emailLabel": "Email",
+    "emailPlaceholder": "marta.ruiz@acme.es",
+    "jobTitleLabel": "Role",
+    "jobTitlePlaceholder": "Head of Operations",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+34 600 000 000",
+    "mobileLabel": "Mobile",
+    "mobilePlaceholder": "+34 600 000 001",
+    "secondaryEmailsLabel": "Other emails",
+    "secondaryEmailsPlaceholder": "other@company.com, or one per line",
+    "linkedinLabel": "LinkedIn",
+    "linkedinPlaceholder": "https://www.linkedin.com/in/…",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Search by name or domain",
+    "companyNoResults": "No company matches that search.",
+    "companyClear": "Clear company",
+    "roleLabel": "Buying role",
+    "roleEmpty": "Not set",
+    "statusLabel": "Status",
+    "optional": "Optional",
+    "submit": "Create contact",
+    "submitting": "Creating…",
+    "created": "{{name}} created",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "updated": "{{name}} updated",
+    "errors": {
+      "firstNameRequired": "The first name is required.",
+      "firstNameTooLong": "The first name cannot be longer than 80 characters.",
+      "lastNameRequired": "The last name is required.",
+      "lastNameTooLong": "The last name cannot be longer than 120 characters.",
+      "emailRequired": "The email is required.",
+      "emailInvalid": "Enter an email such as marta.ruiz@acme.es.",
+      "emailTooLong": "The email cannot be longer than 254 characters.",
+      "jobTitleTooLong": "The role cannot be longer than 120 characters.",
+      "phoneTooLong": "The phone cannot be longer than 40 characters.",
+      "secondaryEmailsTooLong": "The secondary email list is too long.",
+      "secondaryEmailInvalid": "Check the secondary emails; separate them with commas or new lines.",
+      "linkedinTooLong": "The LinkedIn URL cannot be longer than 255 characters.",
+      "conflict": "Another contact already uses that email.",
+      "conflictCompany": "Open the company of the contact that already has it: {{name}}",
+      "generic": "The contact could not be created. Try again.",
+      "updateFailed": "The contact could not be updated. Try again."
+    }
+  },
+  "detail": {
+    "back": "Back to contacts",
+    "meta": {
+      "created": "Created {{date}}",
+      "updated": "Updated {{date}}",
+      "archived": "Archived on {{date}}"
+    },
+    "notFound": {
+      "code": "404",
+      "title": "This contact does not exist",
+      "description": "The link may be old, or the contact was deleted.",
+      "action": "Back to contacts"
+    },
+    "error": {
+      "title": "The contact could not be loaded",
+      "description": "The API did not answer. Check the connection and try again.",
+      "retry": "Retry"
+    },
+    "channels": {
+      "title": "Channels",
+      "email": "Email",
+      "secondaryEmail": "Other emails",
+      "phone": "Phone",
+      "mobile": "Mobile",
+      "linkedin": "LinkedIn",
+      "noEmail": "No email on file",
+      "noPhone": "No phone on file",
+      "noLinkedin": "No LinkedIn on file",
+      "add": "Add channel"
+    },
+    "tabs": {
+      "summary": "Summary",
+      "channels": "Channels",
+      "activity": "Activity",
+      "notes": "Notes"
+    },
+    "summary": {
+      "title": "Record",
+      "jobTitle": "Job title",
+      "company": "Company",
+      "owner": "Owner",
+      "status": "Status",
+      "tags": "Tags",
+      "noTags": "No tags"
+    },
+    "notes": {
+      "title": "Notes",
+      "add": "Add note",
+      "addTitle": "Add a note",
+      "addDescription": "The note will be appended to the existing notes.",
+      "noteLabel": "Note",
+      "noteRequired": "Enter a note before saving.",
+      "save": "Save note",
+      "saving": "Saving…",
+      "added": "Note added",
+      "addFailed": "The note could not be saved. Try again.",
+      "metaTitle": "Metadata",
+      "source": "Source",
+      "locale": "Language",
+      "updatedBy": "Updated by",
+      "emptyTitle": "No notes or metadata",
+      "emptyDescription": "This contact carries no notes, source or external identifiers."
+    },
+    "company": {
+      "title": "Company",
+      "none": "Not linked to a company",
+      "noneHint": "Edit the contact to link it to an account."
+    },
+    "timeline": {
+      "title": "History",
+      "add": "Create activity"
+    },
+    "actions": {
+      "edit": "Edit",
+      "more": "More actions",
+      "archive": "Archive",
+      "restore": "Restore"
+    },
+    "archive": {
+      "title": "Archive {{name}}?",
+      "description": "The contact leaves the lists and stops appearing in searches. You can restore it later.",
+      "confirm": "Archive contact",
+      "archiving": "Archiving…",
+      "done": "{{name}} archived",
+      "error": "The contact could not be archived. Try again."
+    },
+    "restore": {
+      "done": "{{name}} restored",
+      "error": "The contact could not be restored. If another contact took its email, resolve the duplicate first."
+    }
+  },
+  "row": {
+    "actionsLabel": "Contact actions",
+    "actionsFor": "Actions for {{name}}",
+    "markActive": "Mark as active",
+    "markDoNotContact": "Do not contact",
+    "markLeft": "Mark as left",
+    "archive": "Archive contact",
+    "statusUpdated": "Status updated",
+    "archived": "Contact archived"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "title": "Companies",
+  "description": "Every account, its relationship and the next thing you owe it.",
+  "searchPlaceholder": "Search by name or domain",
+  "actions": {
+    "new": "New company"
+  },
+  "filters": {
+    "relationship": "Relationship",
+    "allRelationships": "All",
+    "tag": "Tag",
+    "tagPlaceholder": "Filter by tag",
+    "chip": {
+      "q": "Search: {{value}}",
+      "relationship": "Relationship: {{value}}",
+      "tag": "Tag: {{value}}"
+    },
+    "remove": "Remove filter: {{label}}",
+    "clear": "Clear filters"
+  },
+  "empty": {
+    "title": "No companies yet",
+    "description": "Create the first one or import a CSV.",
+    "action": "Create company"
+  },
+  "noResults": {
+    "title": "No company matches these filters",
+    "description": "Remove a filter or search for another name or domain."
+  },
+  "columns": {
+    "name": "Company",
+    "domain": "Domain",
+    "relationship": "Relationship",
+    "tags": "Tags",
+    "owner": "Owner",
+    "nextAction": "Next action",
+    "updated": "Updated"
+  },
+  "relationship": {
+    "prospect": "Prospect",
+    "client": "Client",
+    "past": "Past",
+    "partner": "Partner",
+    "other": "Other"
+  },
+  "pagination": {
+    "summary": "{{total}} companies",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "selection": {
+    "count": "{{count}} selected",
+    "clear": "Clear selection"
+  },
+  "cards": {
+    "updated": "Updated {{date}}"
+  },
+  "error": {
+    "description": "The API did not answer. Check the connection and try again.",
+    "unauthorized": "Your session expired. Sign in again to keep working."
+  },
+  "form": {
+    "title": "New company",
+    "description": "Only the name is required. The rest can be filled in later from the company page.",
+    "nameLabel": "Name",
+    "namePlaceholder": "Acme Iberia",
+    "domainLabel": "Domain",
+    "domainPlaceholder": "acme.es",
+    "optional": "Optional",
+    "submit": "Create company",
+    "submitting": "Creating…",
+    "created": "{{name}} created",
+    "errors": {
+      "nameRequired": "The name is required.",
+      "nameTooLong": "The name cannot be longer than 160 characters.",
+      "domainInvalid": "Enter a domain such as acme.es.",
+      "domainTooLong": "The domain cannot be longer than 255 characters.",
+      "conflict": "A company with that domain already exists.",
+      "generic": "The company could not be created. Try again.",
+      "updateFailed": "The company could not be updated. Try again."
+    },
+    "fields": {
+      "legalName": "Legal name",
+      "website": "Website",
+      "industry": "Industry",
+      "size": "Company size",
+      "country": "Country",
+      "city": "City",
+      "address": "Address",
+      "postalCode": "Postal code",
+      "phone": "Phone",
+      "ownerId": "Owner ID",
+      "source": "Origin",
+      "relationship": "Relationship",
+      "tags": "Tags",
+      "tagsHint": "Separate tags with commas.",
+      "notes": "Notes"
+    },
+    "editTitle": "Edit company",
+    "editDescription": "Changes apply to the whole record: lists, contacts and opportunities.",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "updated": "{{name}} updated"
+  },
+  "detail": {
+    "back": "Back to companies",
+    "meta": {
+      "owner": "Owner",
+      "unassignedOwner": "Unassigned",
+      "created": "Created {{date}}",
+      "updated": "Updated {{date}}",
+      "archived": "Archived on {{date}}",
+      "archivedBadge": "Archived",
+      "noDomain": "No domain",
+      "tagsLabel": "Tags",
+      "noTags": "No tags"
+    },
+    "notFound": {
+      "code": "404",
+      "title": "This company does not exist",
+      "description": "The link may be old, or the company was merged or deleted.",
+      "action": "Back to companies"
+    },
+    "error": {
+      "title": "The company could not be loaded",
+      "description": "The API did not answer. Check the connection and try again.",
+      "retry": "Retry"
+    },
+    "nextAction": {
+      "title": "Next action",
+      "none": "No follow-up scheduled",
+      "noneDescription": "This account has nothing pending. Decide the next step.",
+      "untitled": "Untitled action",
+      "due": "Due {{date}}",
+      "create": "Create action"
+    },
+    "counts": {
+      "contacts": "Contacts",
+      "deals": "Opportunities",
+      "openDeals": "Open opportunities",
+      "openTasks": "Open actions"
+    },
+    "tabs": {
+      "details": "Details",
+      "contacts": "Contacts",
+      "activities": "Activities",
+      "deals": "Opportunities",
+      "notes": "Notes"
+    },
+    "recent": {
+      "title": "Recent history",
+      "openAll": "See the full history",
+      "emptyTitle": "No activity yet",
+      "emptyDescription": "Nothing logged with this account. Start with a call or an email.",
+      "truncated": "Showing {{shown}} of {{total}}. The rest is under “Activities”."
+    },
+    "activities": {
+      "title": "Company activities",
+      "create": "Create activity",
+      "error": "The company history could not be loaded.",
+      "retry": "Retry"
+    },
+    "contacts": {
+      "listLabel": "Company contacts",
+      "create": "Create contact",
+      "primary": "Primary",
+      "noRole": "No role on file",
+      "noEmail": "No email",
+      "emptyTitle": "No contacts yet",
+      "emptyDescription": "Contacts created for this company will show up here.",
+      "error": "The contacts could not be loaded.",
+      "retry": "Retry"
+    },
+    "deals": {
+      "emptyTitle": "Opportunities arrive with the pipeline",
+      "emptyDescription": "The opportunities endpoint does not exist yet: `GET /api/deals` answers 404. The pipeline shows the stages, empty until it lands.",
+      "openPipeline": "Open the pipeline"
+    },
+    "notes": {
+      "emptyTitle": "No notes yet",
+      "emptyDescription": "This account has no notes on file. When the API returns them, they show up here verbatim."
+    },
+    "pending": {
+      "badge": "Pending",
+      "note": "Nothing is invented here: the endpoint is not connected yet."
+    },
+    "timeline": {
+      "title": "History"
+    },
+    "actions": {
+      "edit": "Edit",
+      "more": "More actions",
+      "archive": "Archive",
+      "restore": "Restore",
+      "merge": "Merge"
+    },
+    "archive": {
+      "title": "Archive {{name}}?",
+      "description": "The company leaves the lists and its contacts stop showing up in the workspace. You can restore it later.",
+      "confirm": "Archive company",
+      "archiving": "Archiving…",
+      "done": "{{name}} archived",
+      "error": "The company could not be archived. Try again."
+    },
+    "restore": {
+      "done": "{{name}} restored",
+      "error": "The company could not be restored. Try again."
+    },
+    "merge": {
+      "title": "Merge another company into {{name}}",
+      "description": "Contacts, actions and opportunities move to {{name}}; the other company is archived and cannot be used again.",
+      "loserLabel": "Company to merge (id or domain)",
+      "loserPlaceholder": "acme.es or 0193f2a1-…",
+      "keepNotes": "Keep the other company's notes",
+      "confirmLabel": "I understand the other company will be archived and its data moved here.",
+      "submit": "Merge companies",
+      "submitting": "Merging…",
+      "done": "{{records}} records moved from {{name}}",
+      "alreadyMerged": "Those companies were already merged",
+      "error": "The merge failed. Nothing was changed.",
+      "notFound": "No company matches that id or domain.",
+      "sameCompany": "That is this same company."
+    },
+    "facts": {
+      "title": "Company details",
+      "legalName": "Legal name",
+      "website": "Website",
+      "industry": "Industry",
+      "size": "Size",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "address": "Address",
+      "postalCode": "Postal code",
+      "source": "Source",
+      "empty": "No extra details on file yet."
+    }
+  },
+  "row": {
+    "actionsLabel": "Company actions",
+    "actionsFor": "Actions for {{name}}",
+    "prospect": "Mark as prospect",
+    "client": "Mark as client",
+    "partner": "Mark as partner",
+    "past": "Mark as former",
+    "other": "Mark as other",
+    "archive": "Archive company",
+    "statusUpdated": "Status updated",
+    "archived": "Company archived"
+  }
+}

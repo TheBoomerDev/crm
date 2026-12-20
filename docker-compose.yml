@@ -1,0 +1,40 @@
+# Desarrollo local — solo infraestructura.
+#
+# Producción (F9-01) vive en `docker-compose.prod.yml`: un único contenedor que
+# sirve SPA + API + MCP. Aquí solo levantamos MongoDB porque la API (`cargo run`)
+# y Vite (`npm run dev`) corren en el host para tener recarga rápida.
+#
+#   docker compose up -d --wait mongo
+#   docker compose down          # NO borra el volumen
+#   make reset                   # pide confirmación y borra el volumen
+
+name: crm
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    # 27027 en el host: no colisiona con el 27017 de otras instancias locales.
+    # 127.0.0.1 delante: la base no queda expuesta a la red.
+    ports:
+      - "127.0.0.1:27027:27017"
+    volumes:
+      - crm_mongo_data:/data/db
+    healthcheck:
+      # `ok: 1` es la respuesta de ping; grep evita que un ping fallido pase
+      # como sano (mongosh sale con 0 aunque la respuesta sea ok: 0).
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --eval 'db.runCommand({ping:1}).ok' | grep -q 1",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  crm_mongo_data:
+    # Nombre explícito: sin esto compose lo prefija como `crm_crm_mongo_data`
+    # y `make reset` / los backups (mongodump) tendrían que adivinarlo.
+    name: crm_mongo_data

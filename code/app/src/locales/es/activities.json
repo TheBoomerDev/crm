@@ -1,0 +1,188 @@
+{
+  "title": "Actividades",
+  "description": "Interacciones que ocurrieron y acciones pendientes, en un solo histórico.",
+  "empty": {
+    "title": "Sin actividad registrada",
+    "description": "Registra una llamada o un email para empezar el histórico.",
+    "action": "Registrar interacción"
+  },
+  "columns": {
+    "date": "Fecha",
+    "type": "Tipo",
+    "title": "Actividad",
+    "company": "Empresa",
+    "contact": "Contacto",
+    "status": "Estado"
+  },
+  "types": {
+    "call": "Llamada",
+    "email": "Email",
+    "meeting": "Reunión",
+    "visit": "Visita",
+    "whatsapp": "WhatsApp",
+    "note": "Nota",
+    "other": "Otra"
+  },
+  "priority": {
+    "low": "Baja",
+    "normal": "Normal",
+    "high": "Alta"
+  },
+  "status": {
+    "open": "Abierta",
+    "done": "Hecha",
+    "cancelled": "Cancelada"
+  },
+  "openDetail": "Abrir actividad: {{title}}",
+  "statusSelectLabel": "Estado de {{title}}",
+  "cancelDialog": {
+    "title": "¿Cancelar «{{title}}»?",
+    "description": "La actividad seguirá en el histórico y no se podrá reabrir.",
+    "reasonLabel": "Motivo de la cancelación",
+    "reasonRequired": "Escribe un motivo para cancelar la actividad.",
+    "back": "Volver",
+    "confirm": "Cancelar actividad",
+    "saving": "Cancelando…"
+  },
+  "dialog": {
+    "createTitle": "Nueva actividad",
+    "editTitle": "Editar actividad",
+    "createDescription": "Registra algo que ya ocurrió o agenda la siguiente acción.",
+    "editDescription": "Solo cambia el contenido: la naturaleza de una actividad registrada no se puede editar.",
+    "tabs": {
+      "general": "General",
+      "planning": "Planificación",
+      "context": "Contexto"
+    },
+    "kindLabel": "Naturaleza",
+    "kind": {
+      "task": "Acción pendiente",
+      "interaction": "Interacción ya ocurrida",
+      "taskHint": "Algo que queda por hacer, con fecha límite.",
+      "interactionHint": "Algo que ocurrió, para que quede en el histórico."
+    },
+    "kindLocked": "La naturaleza no se puede cambiar: para pasar de acción a interacción, cancela esta y crea otra.",
+    "typeLabel": "Tipo",
+    "priorityLabel": "Prioridad",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Enviar la propuesta revisada",
+    "dueLabel": "Fecha y hora de vencimiento",
+    "occurredLabel": "Fecha y hora en que ocurrió",
+    "summaryLabel": "Resumen",
+    "summaryPlaceholder": "Qué se dijo o se acordó",
+    "optional": " (opcional)",
+    "companyLabel": "Empresa",
+    "companyPlaceholder": "Buscar una empresa",
+    "contactLabel": "Contacto",
+    "contactPlaceholder": "Buscar un contacto",
+    "outcomeLabel": "Resultado",
+    "outcomeNone": "Sin resultado",
+    "outcome": {
+      "positive": "Positivo",
+      "neutral": "Neutral",
+      "negative": "Negativo",
+      "no_answer": "Sin respuesta"
+    },
+    "durationLabel": "Duración (minutos)",
+    "durationPlaceholder": "30",
+    "outcomeHint": "Cómo quedó la conversación; se guarda con la interacción.",
+    "remindLabel": "Recordatorio",
+    "remindHint": "Aviso previo opcional. Si lo dejas vacío, la actividad no recuerda nada.",
+    "previousDue": "Antes vencía el {{date}}.",
+    "ownerLabel": "Propietario",
+    "ownerUnassigned": "Sin asignar",
+    "ownerHint": "Quién responde de esta actividad. «Sin asignar» no inventa un dueño.",
+    "ownerListFailed": "No se pudo cargar la lista de usuarios: se muestra el id actual.",
+    "taskHint": "Una acción pendiente no lleva resultado ni duración: todavía no ha ocurrido.",
+    "contextHint": "Estos datos no se editan aquí: los escribe el servidor al guardar.",
+    "cancelled": {
+      "title": "Actividad cancelada",
+      "reason": "Motivo:",
+      "noReason": "Sin motivo registrado",
+      "hint": "Una actividad cancelada se conserva en el histórico; no se puede reabrir."
+    },
+    "events": {
+      "title": "Histórico de la actividad",
+      "count_one": "{{count}} evento",
+      "count_other": "{{count}} eventos",
+      "empty": "Sin eventos registrados.",
+      "action": {
+        "created": "Creada",
+        "updated": "Actualizada",
+        "completed": "Completada",
+        "cancelled": "Cancelada",
+        "rescheduled": "Reprogramada",
+        "chained": "Encadenó la siguiente"
+      },
+      "actor": {
+        "user": "por una persona",
+        "system": "por el sistema"
+      }
+    },
+    "externalIds": {
+      "title": "Identificadores externos",
+      "hint": "Claves de otros sistemas (importador, ERP) enlazadas a esta actividad.",
+      "empty": "Sin identificadores externos."
+    },
+    "links": {
+      "title": "Enlaces",
+      "hint": "Documentos o webs relacionados. La URL necesita http:// o https://.",
+      "empty": "Sin enlaces.",
+      "add": "Añadir enlace",
+      "remove": "Quitar el enlace {{label}}",
+      "labelField": "Etiqueta",
+      "urlField": "URL",
+      "labelPlaceholder": "Propuesta",
+      "urlPlaceholder": "https://…",
+      "invalid": "Cada enlace necesita una URL que empiece por http:// o https://."
+    },
+    "submit": "Crear actividad",
+    "creating": "Creando…",
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "created": "Actividad creada",
+    "updated": "Actividad actualizada"
+  },
+  "errors": {
+    "titleRequired": "Ponle un título a la actividad.",
+    "titleTooLong": "El título admite como máximo 160 caracteres.",
+    "summaryTooLong": "El resumen admite como máximo 2000 caracteres.",
+    "dateRequired": "Una acción pendiente necesita fecha y hora de vencimiento.",
+    "occurredRequired": "Una interacción necesita la fecha y hora en que ocurrió.",
+    "durationOnlyInteraction": "La duración solo tiene sentido en una interacción ya ocurrida.",
+    "durationInvalid": "La duración son minutos enteros, cero o más.",
+    "ruleViolation": "El servidor ha rechazado las fechas: una interacción necesita cuándo ocurrió y no admite vencimiento; una acción necesita vencimiento y no ocurrencia.",
+    "doNotContact": "Ese contacto está marcado como «no contactar»: no se puede abrir una acción nueva sobre él. Registra la interacción.",
+    "validation": "Algún campo tiene un valor inesperado. Revisa las fechas y los números.",
+    "notFound": "Esta actividad ya no existe. Cierra el diálogo y recarga el día.",
+    "session": "Tu sesión ha caducado. Vuelve a entrar para guardar.",
+    "network": "El servidor no respondió. Revisa la conexión e inténtalo de nuevo.",
+    "generic": "No se pudo guardar la actividad. Inténtalo de nuevo en un momento.",
+    "detailFailed": "No se pudo cargar esta actividad para editarla."
+  },
+  "newAction": "Nueva actividad",
+  "kinds": {
+    "interaction": "Interacción",
+    "task": "Acción"
+  },
+  "filters": {
+    "kind": "Naturaleza",
+    "status": "Estado",
+    "type": "Tipo",
+    "all": "Todos",
+    "from": "Desde",
+    "to": "Hasta",
+    "clear": "Quitar filtros",
+    "total_one": "{{count}} actividad",
+    "total_other": "{{count}} actividades"
+  },
+  "pagination": {
+    "more": "Ver más",
+    "loading": "Cargando…"
+  },
+  "error": {
+    "title": "No se pudo cargar el histórico",
+    "description": "Comprueba la conexión y vuelve a intentarlo.",
+    "retry": "Reintentar"
+  }
+}

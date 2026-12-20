@@ -1,0 +1,188 @@
+{
+  "title": "Activities",
+  "description": "Interactions that happened and actions still pending, in one history.",
+  "empty": {
+    "title": "No activity recorded",
+    "description": "Log a call or an email to start the history.",
+    "action": "Register interaction"
+  },
+  "columns": {
+    "date": "Date",
+    "type": "Type",
+    "title": "Activity",
+    "company": "Company",
+    "contact": "Contact",
+    "status": "Status"
+  },
+  "types": {
+    "call": "Call",
+    "email": "Email",
+    "meeting": "Meeting",
+    "visit": "Visit",
+    "whatsapp": "WhatsApp",
+    "note": "Note",
+    "other": "Other"
+  },
+  "priority": {
+    "low": "Low",
+    "normal": "Normal",
+    "high": "High"
+  },
+  "status": {
+    "open": "Open",
+    "done": "Done",
+    "cancelled": "Cancelled"
+  },
+  "openDetail": "Open activity: {{title}}",
+  "statusSelectLabel": "Status for {{title}}",
+  "cancelDialog": {
+    "title": "Cancel “{{title}}”?",
+    "description": "The activity will stay in the history and cannot be reopened.",
+    "reasonLabel": "Cancellation reason",
+    "reasonRequired": "Enter a reason to cancel this activity.",
+    "back": "Go back",
+    "confirm": "Cancel activity",
+    "saving": "Cancelling…"
+  },
+  "dialog": {
+    "createTitle": "New activity",
+    "editTitle": "Edit activity",
+    "createDescription": "Log something that already happened or schedule the next action.",
+    "editDescription": "Only the content changes: the nature of a recorded activity cannot be edited.",
+    "tabs": {
+      "general": "General",
+      "planning": "Planning",
+      "context": "Context"
+    },
+    "kindLabel": "Nature",
+    "kind": {
+      "task": "Pending action",
+      "interaction": "Interaction already happened",
+      "taskHint": "Something still to do, with a due date.",
+      "interactionHint": "Something that happened, kept for the record."
+    },
+    "kindLocked": "The nature cannot change: to turn an action into an interaction, cancel it and create a new one.",
+    "typeLabel": "Type",
+    "priorityLabel": "Priority",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Send the revised proposal",
+    "dueLabel": "Due date and time",
+    "occurredLabel": "Date and time it happened",
+    "summaryLabel": "Summary",
+    "summaryPlaceholder": "What was said or agreed",
+    "optional": " (optional)",
+    "companyLabel": "Company",
+    "companyPlaceholder": "Search a company",
+    "contactLabel": "Contact",
+    "contactPlaceholder": "Search a contact",
+    "outcomeLabel": "Outcome",
+    "outcomeNone": "No outcome",
+    "outcome": {
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "no_answer": "No answer"
+    },
+    "durationLabel": "Duration (minutes)",
+    "durationPlaceholder": "30",
+    "outcomeHint": "How the conversation went; it is stored with the interaction.",
+    "remindLabel": "Reminder",
+    "remindHint": "Optional advance notice. Leave it empty and the activity reminds nothing.",
+    "previousDue": "It used to be due {{date}}.",
+    "ownerLabel": "Owner",
+    "ownerUnassigned": "Unassigned",
+    "ownerHint": "Who is accountable for this activity. “Unassigned” does not invent an owner.",
+    "ownerListFailed": "The user list could not be loaded: the current id is shown instead.",
+    "taskHint": "A pending action takes no outcome or duration: it has not happened yet.",
+    "contextHint": "These values are not edited here: the server writes them on save.",
+    "cancelled": {
+      "title": "Cancelled activity",
+      "reason": "Reason:",
+      "noReason": "No reason on file",
+      "hint": "A cancelled activity stays in the history; it cannot be reopened."
+    },
+    "events": {
+      "title": "Activity history",
+      "count_one": "{{count}} event",
+      "count_other": "{{count}} events",
+      "empty": "No events recorded.",
+      "action": {
+        "created": "Created",
+        "updated": "Updated",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "rescheduled": "Rescheduled",
+        "chained": "Chained the next one"
+      },
+      "actor": {
+        "user": "by a person",
+        "system": "by the system"
+      }
+    },
+    "externalIds": {
+      "title": "External identifiers",
+      "hint": "Keys from other systems (importer, ERP) linked to this activity.",
+      "empty": "No external identifiers."
+    },
+    "links": {
+      "title": "Links",
+      "hint": "Related documents or sites. The URL needs http:// or https://.",
+      "empty": "No links.",
+      "add": "Add link",
+      "remove": "Remove the link {{label}}",
+      "labelField": "Label",
+      "urlField": "URL",
+      "labelPlaceholder": "Proposal",
+      "urlPlaceholder": "https://…",
+      "invalid": "Every link needs a URL starting with http:// or https://."
+    },
+    "submit": "Create activity",
+    "creating": "Creating…",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "created": "Activity created",
+    "updated": "Activity updated"
+  },
+  "errors": {
+    "titleRequired": "Give the activity a title.",
+    "titleTooLong": "The title can be at most 160 characters.",
+    "summaryTooLong": "The summary can be at most 2000 characters.",
+    "dateRequired": "A pending action needs a due date and time.",
+    "occurredRequired": "An interaction needs the date and time it happened.",
+    "durationOnlyInteraction": "Duration only applies to an interaction that already happened.",
+    "durationInvalid": "Duration is a whole number of minutes, zero or more.",
+    "ruleViolation": "The server rejected the dates: an interaction needs when it happened and no due date; an action needs a due date and no occurrence.",
+    "doNotContact": "That contact is marked as do not contact, so no new action can be opened for them. Log the interaction instead.",
+    "validation": "One of the fields has an unexpected value. Check the dates and the numbers.",
+    "notFound": "This activity no longer exists. Close the dialog and reload the day.",
+    "session": "Your session expired. Sign in again to save.",
+    "network": "The server did not answer. Check your connection and try again.",
+    "generic": "The activity could not be saved. Try again in a moment.",
+    "detailFailed": "This activity could not be loaded for editing."
+  },
+  "newAction": "New activity",
+  "kinds": {
+    "interaction": "Interaction",
+    "task": "Action"
+  },
+  "filters": {
+    "kind": "Kind",
+    "status": "Status",
+    "type": "Type",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear filters",
+    "total_one": "{{count}} activity",
+    "total_other": "{{count}} activities"
+  },
+  "pagination": {
+    "more": "Load more",
+    "loading": "Loading…"
+  },
+  "error": {
+    "title": "The history could not be loaded",
+    "description": "Check the connection and try again.",
+    "retry": "Retry"
+  }
+}

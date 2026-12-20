@@ -1,0 +1,30 @@
+{
+  "title": "Settings",
+  "description": "Your profile, your preferences and the workspace accounts.",
+  "tabs": {
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "users": "Users"
+  },
+  "profile": {
+    "title": "Profile",
+    "description": "Your account: name, email, role, language, theme and password.",
+    "role": "Role"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "Language and theme apply immediately and are saved to your account.",
+    "language": "Language",
+    "theme": "Theme",
+    "saved": "Preferences saved",
+    "hint": "Theme follows the system by default."
+  },
+  "users": {
+    "title": "Users",
+    "description": "Accounts, roles, password resets and deactivations. Administrators only."
+  },
+  "appearance": {
+    "title": "Appearance",
+    "description": "Language and theme apply to this browser and sync with your user once you sign in."
+  }
+}

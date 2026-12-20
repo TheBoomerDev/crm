@@ -1,0 +1,76 @@
+{
+  "title": "Próximas acciones",
+  "description": "Trabajo pendiente ordenado por vencimiento, con la prioridad como desempate.",
+  "listLabel": "Próximas acciones agrupadas por urgencia",
+  "loading": "Cargando próximas acciones",
+  "horizon": {
+    "label": "Horizonte",
+    "days_one": "Próximo {{count}} día",
+    "days_other": "Próximos {{count}} días"
+  },
+  "buckets": {
+    "overdue": "Vencidas",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "this_week": "Esta semana",
+    "later": "Más adelante"
+  },
+  "group": {
+    "count_one": "{{count}} acción",
+    "count_other": "{{count}} acciones",
+    "showAll_one": "Ver {{count}} más",
+    "showAll_other": "Ver {{count}} más",
+    "showLess": "Ver menos"
+  },
+  "row": {
+    "complete": "Completar {{title}}",
+    "reschedule": "Reprogramar {{title}}",
+    "overdue_one": "{{count}} día de retraso",
+    "overdue_other": "{{count}} días de retraso",
+    "open": "Abrir detalle"
+  },
+  "actions": {
+    "tomorrow": "Mover a mañana",
+    "nextWeek": "Mover a la próxima semana"
+  },
+  "priority": {
+    "low": "Baja",
+    "normal": "Normal",
+    "high": "Alta"
+  },
+  "type": {
+    "call": "Llamada",
+    "email": "Email",
+    "meeting": "Reunión",
+    "visit": "Visita",
+    "whatsapp": "WhatsApp",
+    "note": "Nota",
+    "other": "Otra"
+  },
+  "counters": {
+    "label": "Resumen de próximas acciones",
+    "overdue": "Vencidas",
+    "today": "Hoy",
+    "thisWeek": "Esta semana"
+  },
+  "empty": {
+    "title": "Nada pendiente en este horizonte",
+    "description": "Ninguna acción abierta vence en los próximos {{days}} días. Amplía el horizonte o planifica el siguiente paso desde el calendario.",
+    "action": "Crear acción desde el calendario"
+  },
+  "error": {
+    "title": "No se pudo cargar la lista",
+    "description": "No hay conexión con el servidor o respondió con un error.",
+    "unauthorized": "Tu sesión caducó. Vuelve a entrar para seguir trabajando.",
+    "retry": "Reintentar"
+  },
+  "complete": {
+    "errorTitle": "No se pudo completar la acción",
+    "errorDescription": "La fila vuelve a la lista: reinténtalo cuando se recupere la conexión."
+  },
+  "reschedule": {
+    "errorTitle": "No se pudo reprogramar la acción",
+    "errorDescription": "La acción mantiene su fecha original."
+  },
+  "viewAll": "Ver todas"
+}

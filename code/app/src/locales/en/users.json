@@ -1,0 +1,152 @@
+{
+  "title": "Users",
+  "description": "Who can sign in to the CRM, with which role, and when they last did.",
+  "actions": {
+    "new": "New user",
+    "edit": "Edit {{name}}",
+    "reset": "Reset {{name}}'s password",
+    "deactivate": "Deactivate {{name}}",
+    "activate": "Activate {{name}}",
+    "cannotDeactivateSelf": "You cannot deactivate your own account"
+  },
+  "search": {
+    "label": "Search users",
+    "placeholder": "Search by name, email or role"
+  },
+  "table": {
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "lastLogin": "Last sign-in",
+    "actions": "Actions",
+    "never": "Never",
+    "you": "(you)",
+    "count": "Showing {{shown}} of {{total}}"
+  },
+  "role": {
+    "admin": "Administrator",
+    "member": "Member"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "pagination": {
+    "summary_one": "{{count}} user in total",
+    "summary_other": "{{count}} users in total",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "empty": {
+    "title": "No users yet",
+    "description": "Create the first account so someone else can work in the CRM.",
+    "action": "Create the first one"
+  },
+  "noResults": {
+    "title": "No user matches",
+    "description": "Try another part of the name, the email or the role.",
+    "action": "Clear the search"
+  },
+  "error": {
+    "list": "The user list could not be loaded.",
+    "unauthorized": "Your session expired. Sign in again to continue.",
+    "forbidden": "Only an administrator can manage users."
+  },
+  "forbidden": {
+    "title": "Administrators only",
+    "description": "This section manages the workspace accounts. Ask an administrator to change your role if you need access.",
+    "back": "Back to settings"
+  },
+  "toast": {
+    "created": "{{name}} now has an account",
+    "updated": "{{name}} updated",
+    "reset": "{{name}}'s password was reset",
+    "activated": "{{name}} can sign in again",
+    "deactivated": "{{name}} can no longer sign in"
+  },
+  "temporary": {
+    "warning": "Copy it now: it will not be shown again. If it is lost, it has to be reset again.",
+    "copy": "Copy password",
+    "copied": "Copied",
+    "copyFailed": "Copy it by hand: select the password text",
+    "done": "Done"
+  },
+  "kind": {
+    "human": "Person",
+    "agent": "AI agent"
+  },
+  "agentKeys": {
+    "title": "Agent API keys",
+    "manageFor": "Manage credentials for {{name}}",
+    "name": "Credential name",
+    "create": "Create API key",
+    "oneTime": "Copy this credential now. It will not be shown again.",
+    "copy": "Copy",
+    "allowWrite": "Allow changing CRM data",
+    "scopesReadOnly": "New credentials are read-only by default.",
+    "storageNote": "Only the prefix and hash are stored; the secret is not logged or recoverable.",
+    "revoke": "Revoke",
+    "revoked": "revoked",
+    "error": "Credentials could not be loaded or changed.",
+    "copied": "Credential copied",
+    "done": "Done"
+  },
+  "form": {
+    "title": "New user",
+    "description": "The account signs in with the role you pick. Leave the password empty and a one-time temporary one is generated.",
+    "editTitle": "Edit user",
+    "editDescription": "Name and role. The email identifies the account and is not changed here.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "emailLocked": "The email identifies the account and is not editable.",
+    "kindLabel": "Account type",
+    "kindHint": {
+      "human": "Regular account for CRM access.",
+      "agent": "Identity for MCP agents; no password or administrator access."
+    },
+    "roleLabel": "Role",
+    "roleHint": "An administrator manages users and settings; a member uses the CRM.",
+    "passwordLabel": "Initial password",
+    "optional": "(optional)",
+    "generate": "Generate",
+    "passwordHint": "Sent as typed. At least 12 characters.",
+    "passwordEmptyHint": "Leave it empty so the server generates a temporary one and shows it once.",
+    "submit": "Create user",
+    "submitting": "Creating…",
+    "saveChanges": "Save changes",
+    "saving": "Saving…",
+    "createdTitle": "User created",
+    "createdDescription": "Save this temporary password before closing: the user must change it after signing in.",
+    "errors": {
+      "nameRequired": "Write the name.",
+      "nameTooLong": "The name cannot be longer than 120 characters.",
+      "emailTooLong": "The email cannot be longer than 254 characters.",
+      "emailRequired": "Write the account email.",
+      "emailInvalid": "Write a valid email.",
+      "passwordTooShort": "The password needs at least 12 characters.",
+      "generic": "The user could not be created.",
+      "updateFailed": "The user could not be saved."
+    }
+  },
+  "reset": {
+    "title": "Reset the password",
+    "description": "A new temporary password will be generated for {{name}} and their open sessions will be signed out.",
+    "sessions": "Resetting immediately invalidates any open session for that account.",
+    "confirm": "Reset",
+    "resetting": "Resetting…",
+    "doneTitle": "Temporary password",
+    "doneDescription": "Hand this password to {{name}} over a secure channel.",
+    "error": "The password could not be reset."
+  },
+  "statusDialog": {
+    "activateTitle": "Activate user",
+    "activateDescription": "{{name}} will be able to sign in again with their current password.",
+    "deactivateTitle": "Deactivate user",
+    "deactivateDescription": "{{name}} will no longer be able to sign in and their sessions will be closed. Their history is kept.",
+    "confirmActivate": "Activate",
+    "confirmDeactivate": "Deactivate",
+    "working": "Saving…",
+    "error": "The user status could not be changed."
+  }
+}

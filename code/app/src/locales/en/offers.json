@@ -1,0 +1,20 @@
+{
+  "title": "Offers and discounts",
+  "description": "Define products, services and commercial rules the CRM can apply automatically.",
+  "catalog": "Products and services",
+  "catalogDescription": "Versioned base prices for offers.",
+  "rules": "Discount rules",
+  "rulesDescription": "Limits and discounts that need no manual approval.",
+  "code": "Code",
+  "name": "Name",
+  "price": "Base price",
+  "unit": "Unit",
+  "ruleName": "Rule name",
+  "discountValue": "Maximum discount",
+  "priority": "Priority",
+  "addItem": "Add product or service",
+  "addRule": "Add rule",
+  "emptyCatalog": "There are no products or services yet.",
+  "emptyRules": "There are no discount rules yet.",
+  "loadError": "The commercial catalog could not be loaded."
+}

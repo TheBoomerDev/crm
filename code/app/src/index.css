@@ -1,0 +1,204 @@
+@import "tailwindcss";
+/* Utilidades `animate-in` / `fade-in-0` / `zoom-in-95` / `slide-in-from-*` que ya
+   usan dialog, dropdown-menu y toast (Tailwind v4 no las trae de serie). */
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Tokens: neutral scale + a single accent (blue). Every shadcn component reads
+  these variables, so the theme switcher only toggles the `light` / `dark` class
+  on <html>; it never rewrites variables at runtime.
+*/
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.229 0.006 285.9);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.229 0.006 285.9);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.229 0.006 285.9);
+  --primary: oklch(0.512 0.152 256.8);
+  --primary-foreground: oklch(0.988 0.002 247.8);
+  --secondary: oklch(0.967 0.003 286.4);
+  --secondary-foreground: oklch(0.279 0.007 286.1);
+  --muted: oklch(0.967 0.003 286.4);
+  --muted-foreground: oklch(0.519 0.009 286.2);
+  --accent: oklch(0.955 0.004 286.3);
+  --accent-foreground: oklch(0.229 0.006 285.9);
+  --destructive: oklch(0.548 0.192 27.3);
+  --destructive-foreground: oklch(0.988 0.002 247.8);
+  --border: oklch(0.912 0.004 286.3);
+  --input: oklch(0.912 0.004 286.3);
+  --ring: oklch(0.512 0.152 256.8);
+
+  /* Activity types: one hue per type, never per company (UI_UX §4). */
+  --type-call: oklch(0.512 0.152 256.8);
+  --type-email: oklch(0.586 0.112 199.1);
+  --type-meeting: oklch(0.551 0.128 302.4);
+  --type-visit: oklch(0.576 0.118 148.9);
+  --type-note: oklch(0.556 0.008 286.2);
+}
+
+.dark {
+  --background: oklch(0.176 0.005 285.8);
+  --foreground: oklch(0.951 0.002 286.3);
+  --card: oklch(0.208 0.006 285.9);
+  --card-foreground: oklch(0.951 0.002 286.3);
+  --popover: oklch(0.208 0.006 285.9);
+  --popover-foreground: oklch(0.951 0.002 286.3);
+  --primary: oklch(0.672 0.141 255.5);
+  --primary-foreground: oklch(0.176 0.012 256.8);
+  --secondary: oklch(0.253 0.006 285.9);
+  --secondary-foreground: oklch(0.951 0.002 286.3);
+  --muted: oklch(0.253 0.006 285.9);
+  --muted-foreground: oklch(0.706 0.008 286.1);
+  --accent: oklch(0.276 0.007 285.9);
+  --accent-foreground: oklch(0.951 0.002 286.3);
+  --destructive: oklch(0.632 0.191 26.1);
+  --destructive-foreground: oklch(0.176 0.012 256.8);
+  --border: oklch(0.302 0.007 285.9);
+  --input: oklch(0.328 0.007 285.9);
+  --ring: oklch(0.672 0.141 255.5);
+
+  --type-call: oklch(0.672 0.141 255.5);
+  --type-email: oklch(0.702 0.106 199.1);
+  --type-meeting: oklch(0.681 0.121 302.4);
+  --type-visit: oklch(0.706 0.111 148.9);
+  --type-note: oklch(0.706 0.008 286.1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-type-call: var(--type-call);
+  --color-type-email: var(--type-email);
+  --color-type-meeting: var(--type-meeting);
+  --color-type-visit: var(--type-visit);
+  --color-type-note: var(--type-note);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Legible density: rows are 40px, not 28px (UI_UX §1). */
+  :where(a, button, input, select, textarea):focus-visible {
+    @apply outline-none ring-2 ring-ring/50 ring-offset-2 ring-offset-background;
+  }
+}
+
+/*
+  Carga y movimiento (docs/UI_UX §12).
+
+  Presupuesto: el motion de UI no pasa de 200 ms y sólo toca `transform` y
+  `opacity` (compositor). Lo frecuente —hover, navegación de listas— va en
+  100-160 ms; lo ocasional —menús, diálogos, toasts— entra con `animate-in`
+  (tw-animate-css) a 150-250 ms. Nada anima en acciones de teclado.
+*/
+:root {
+  /* Curva fuerte de salida: arranca rápido, aterriza suave (la de serie de CSS
+     es demasiado débil para que una entrada se sienta inmediata). */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Esqueleto de carga: pulso de opacidad, no de layout. */
+@keyframes crm-skeleton {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Contenido que sustituye a un esqueleto: entra por opacidad, sin desplazar. */
+@keyframes crm-content-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Barra de refresco: avanza y se frena sin llegar al final (indeterminada). */
+@keyframes crm-refresh-bar {
+  0% {
+    transform: scaleX(0.04);
+  }
+  55% {
+    transform: scaleX(0.72);
+  }
+  100% {
+    transform: scaleX(0.93);
+  }
+}
+
+@utility animate-skeleton {
+  animation: crm-skeleton 1.6s ease-in-out infinite;
+}
+
+@utility animate-content-in {
+  animation: crm-content-in 160ms var(--ease-out-strong) both;
+}
+
+@utility animate-refresh-bar {
+  animation: crm-refresh-bar 1.2s var(--ease-out-strong) forwards;
+}
+
+/*
+  Menos movimiento: se apagan duraciones y animaciones, no el estado final. Los
+  cambios de color siguen siendo instantáneos y legibles; lo que desaparece es
+  el desplazamiento (zoom, slide, pulso).
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

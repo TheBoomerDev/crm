@@ -1,0 +1,14 @@
+{
+  "dashboard": "Panel",
+  "next": "Próximas",
+  "companies": "Empresas",
+  "contacts": "Contactos",
+  "pipeline": "Pipeline",
+  "offers": "Ofertas",
+  "activities": "Actividades",
+  "settings": "Ajustes",
+  "workspace": "Espacio de trabajo",
+  "collapseSidebar": "Contraer menú",
+  "expandSidebar": "Expandir menú",
+  "versionLabel": "Versión del sistema: {{version}}"
+}

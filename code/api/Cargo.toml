@@ -1,0 +1,57 @@
+[package]
+name = "crm"
+version = "0.1.8"
+edition = "2024"
+rust-version = "1.93"
+publish = false
+description = "CRM single-binary backend (API + SPA + MCP)"
+
+# Library (`crm`) + binary (`crm`): integration tests import the library, so the
+# code they exercise is exactly the code the server runs.
+[lib]
+name = "crm"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crm"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8.9"
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = [
+    "compression-gzip",
+    "cors",
+    "fs",
+    "set-header",
+    "trace",
+] }
+tokio = { version = "1.54.1", features = ["full"] }
+mongodb = "3.10.2"
+rmcp = { version = "=3.11.0", default-features = false, features = ["macros", "server", "transport-streamable-http-server"] }
+# rmcp 3.11's tool_handler macro requires the matching macro crate; without an
+# exact pin Cargo may resolve a newer incompatible macro in Docker.
+rmcp-macros = "=3.12.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1"
+dotenvy = "0.15"
+envy = "0.4"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.29", features = ["v7", "serde"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+chrono-tz = "0.10"
+futures-util = "0.3"
+jsonwebtoken = { version = "12", features = ["aws_lc_rs"] }
+argon2 = "0.6"
+sha2 = "0.10"
+rand = "0.9"
+base64 = "0.22"
+hex = "0.4"
+# Cliente HTTP para los importadores (Twenty, HubSpot…). TLS por rustls para no
+# arrastrar OpenSSL al binario estático.
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "rustls-tls",
+] }

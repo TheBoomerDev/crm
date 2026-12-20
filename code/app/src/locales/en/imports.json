@@ -1,0 +1,100 @@
+{
+  "nav": "Imports",
+  "title": "Import from Twenty",
+  "description": "Bring the companies, contacts and deals that already exist in Twenty into this CRM as one auditable job: preview first, then write.",
+  "status": {
+    "heading": "Connection",
+    "label": "Twenty",
+    "configured": "Configured",
+    "notConfigured": "Not configured",
+    "connected": "Reachable",
+    "unreachable": "Not reachable",
+    "host": "Host",
+    "unknownHost": "Unknown",
+    "reach": "Reachability",
+    "checking": "Checking the connection…",
+    "refresh": "Check again",
+    "hint": "The Twenty token lives in the server configuration; this screen never asks for it and never shows it."
+  },
+  "recent": {
+    "title": "Last import",
+    "running": "A job is still running ({{id}}).",
+    "completed": "Finished {{when}}: {{created}} created, {{updated}} updated, {{skipped}} skipped.",
+    "failed": "The last job failed ({{id}}).",
+    "warning": "A completed import exists from the last 24 hours. Running it again will skip or update the records that already have a Twenty id.",
+    "none": "No previous Twenty imports."
+  },
+  "form": {
+    "heading": "What to import",
+    "entitiesLegend": "Entities",
+    "entities": {
+      "companies": "Companies",
+      "contacts": "Contacts (Twenty people)",
+      "deals": "Deals (Twenty opportunities)"
+    },
+    "entitiesHint": "Records are matched by their Twenty id first, then by domain or email.",
+    "policyLegend": "If the record already exists",
+    "policy": {
+      "skip": "Skip it",
+      "update_empty": "Fill in empty fields only",
+      "overwrite": "Overwrite the imported fields"
+    },
+    "policyHint": "Nothing is ever deleted and local notes are never overwritten.",
+    "limitLabel": "Row limit per entity",
+    "limitPlaceholder": "All",
+    "limitHint": "Leave it empty to import everything. Twenty is read in batches of 60.",
+    "limitInvalid": "Enter a whole number between 1 and 10000, or leave it empty.",
+    "noEntities": "Pick at least one entity."
+  },
+  "preview": {
+    "heading": "Preview",
+    "description": "Nothing was written: this is what the import would do.",
+    "empty": "Run a preview to see how many records would be created, updated or skipped."
+  },
+  "report": {
+    "title": "Import result",
+    "jobLabel": "Job",
+    "status": {
+      "running": "Running",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "dryRun": "Preview only: nothing was written.",
+    "error": "The job stopped with an error: {{message}}",
+    "created": "Created",
+    "updated": "Updated",
+    "skipped": "Skipped",
+    "failed": "Failed",
+    "total": "Total",
+    "issues": "Row issues",
+    "noIssues": "No row failed.",
+    "issuesTruncated": "Showing {{shown}} of {{total}} issues.",
+    "pending": "Waiting for the job to finish…",
+    "issueColumns": {
+      "entity": "Entity",
+      "externalId": "Source id",
+      "code": "Reason",
+      "message": "Detail"
+    }
+  },
+  "actions": {
+    "preview": "Preview",
+    "run": "Run import",
+    "confirmRun": "Yes, run the import",
+    "cancel": "Cancel"
+  },
+  "confirm": {
+    "title": "Run the import?",
+    "description": "{{entities}} will be imported with the policy \"{{policy}}\". Nothing is deleted and local notes are kept.",
+    "dryRun": "The preview wrote nothing. This run will write to the database."
+  },
+  "error": {
+    "unauthorized": "Your session expired. Sign in again.",
+    "forbidden": "Only administrators can run imports.",
+    "unavailable": "The import service is not available yet.",
+    "unknown": "The request failed: {{message}}"
+  },
+  "note": {
+    "micros": "Twenty stores deal amounts in micros; they are divided by 1,000,000 on the way in."
+  }
+}
