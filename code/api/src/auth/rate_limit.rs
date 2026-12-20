@@ -37,6 +37,15 @@ pub const LOGIN_MAX_ATTEMPTS: u32 = 5;
 /// Login: sliding window (ARQUITECTURA §6, API.md §Rate limits).
 pub const LOGIN_WINDOW: Duration = Duration::from_secs(15 * 60);
 
+/// Registration: attempts allowed inside [`REGISTER_WINDOW`] for one IP+email pair.
+///
+/// Registration gets its own, tighter budget because unlike login it creates
+/// durable state and can be abused with unique email addresses.
+pub const REGISTER_MAX_ATTEMPTS: u32 = 3;
+
+/// Registration: sliding window.
+pub const REGISTER_WINDOW: Duration = Duration::from_secs(15 * 60);
+
 /// API keys: requests allowed inside [`API_WINDOW`] for one key.
 pub const API_MAX_REQUESTS: u32 = 600;
 
@@ -232,6 +241,21 @@ pub fn login_limiter() -> &'static RateLimiter {
     LIMITER.get_or_init(|| RateLimiter::new(LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW))
 }
 
+/// Key for the registration budget: IP plus normalized email.
+pub fn register_key(ip: &str, email: &str) -> String {
+    format!(
+        "register:{}:{}",
+        ip.trim(),
+        email.trim().to_ascii_lowercase()
+    )
+}
+
+/// Process-wide registration limiter (3 attempts / 15 min).
+pub fn register_limiter() -> &'static RateLimiter {
+    static LIMITER: OnceLock<RateLimiter> = OnceLock::new();
+    LIMITER.get_or_init(|| RateLimiter::new(REGISTER_MAX_ATTEMPTS, REGISTER_WINDOW))
+}
+
 /// Process-wide API key limiter (600 requests / min).
 pub fn api_limiter() -> &'static RateLimiter {
     static LIMITER: OnceLock<RateLimiter> = OnceLock::new();
@@ -241,6 +265,7 @@ pub fn api_limiter() -> &'static RateLimiter {
 /// Empties both process-wide limiters. Tests only.
 pub fn reset_all_limiters() {
     login_limiter().reset_all();
+    register_limiter().reset_all();
     api_limiter().reset_all();
 }
 

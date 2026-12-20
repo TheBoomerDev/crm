@@ -56,7 +56,7 @@ use crate::domain::users::model::{AdminUser, User};
 use crate::domain::users::normalize;
 use crate::domain::users::repo::UserRepo;
 use crate::domain::users::service::UserService;
-use crate::domain::users::{UpdateUser, bad_request};
+use crate::domain::users::{CreateUser, UpdateUser, bad_request};
 use crate::error::AppError;
 use crate::http::middleware::client_ip;
 use crate::state::AppState;
@@ -80,6 +80,7 @@ const THEMES: [&str; 3] = ["light", "dark", "system"];
 /// [`crate::router::build`].
 pub fn auth_routes() -> Router<AppState> {
     Router::new()
+        .route("/register", post(register))
         .route("/login", post(login))
         .route("/refresh", post(refresh))
         .route("/logout", post(logout))
@@ -99,6 +100,15 @@ pub fn auth_routes() -> Router<AppState> {
 #[serde(deny_unknown_fields)]
 struct LoginBody {
     email: String,
+    password: String,
+}
+
+/// `POST /api/auth/register`.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RegisterBody {
+    email: String,
+    name: String,
     password: String,
 }
 
@@ -140,6 +150,58 @@ struct SessionBody {
 // ---------------------------------------------------------------------------
 // Handlers
 // ---------------------------------------------------------------------------
+
+/// `POST /api/auth/register` — create a member and start its session.
+///
+/// The public registration surface intentionally has no role field: the service
+/// default is `member`, while `deny_unknown_fields` rejects attempts to smuggle
+/// `role`, `active`, or credential internals into the request. Duplicate emails
+/// use one generic conflict message so the endpoint does not disclose the
+/// existing account's id or other user details.
+async fn register(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    payload: Result<Json<RegisterBody>, JsonRejection>,
+) -> Result<Response, AppError> {
+    let Json(body) = payload.map_err(json_rejection)?;
+    let service = UserService::from_db(&state.db);
+
+    let (user, _) = service
+        .create(
+            CreateUser {
+                email: body.email,
+                name: body.name,
+                role: None,
+                kind: None,
+                locale: None,
+                password: Some(body.password),
+            },
+            "self-register",
+        )
+        .await
+        .map_err(|error| {
+            if error.code == "conflict" {
+                AppError::conflict("no se pudo crear la cuenta")
+            } else {
+                error
+            }
+        })?;
+
+    let ip = client_ip(&headers);
+    let user_agent = user_agent(&headers);
+    let issued = SessionRepo::new(&state.db)
+        .create(&user.id, user_agent.as_deref(), Some(ip.as_str()))
+        .await?;
+    let access = issuer(&state)?.issue(&user.id, user.role.as_str(), user.token_version)?;
+
+    tracing::info!(user_id = %user.id, "registro self-hosted correcto");
+    Ok(session_response(
+        &user,
+        &access,
+        &issued.token,
+        cookie_environment(),
+    ))
+}
 
 /// `POST /api/auth/login` — password → session.
 async fn login(
@@ -677,6 +739,17 @@ mod tests {
         if std::env::var("CRM_ENV").is_err() {
             assert_eq!(cookie_environment(), Environment::Dev);
         }
+    }
+
+    #[test]
+    fn register_payload_rejects_role_escalation_fields() {
+        let payload = serde_json::json!({
+            "email": "person@example.com",
+            "name": "Person",
+            "password": "a sufficiently long password",
+            "role": "admin",
+        });
+        assert!(serde_json::from_value::<RegisterBody>(payload).is_err());
     }
 
     #[test]

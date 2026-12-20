@@ -4,6 +4,7 @@ import type {
   ChangePasswordInput,
   LoginInput,
   ProfilePatch,
+  RegisterInput,
   SessionResponse,
   SessionUser,
 } from "@/features/auth/types"
@@ -21,6 +22,12 @@ export async function fetchSession(signal?: AbortSignal): Promise<SessionUser> {
 /** `POST /api/auth/login` — the API sets the session cookies in the response. */
 export async function login(input: LoginInput): Promise<SessionUser> {
   const body = await api.post<SessionResponse>("/api/auth/login", input)
+  return body.user
+}
+
+/** `POST /api/auth/register` — creates a member and starts a session. */
+export async function register(input: RegisterInput): Promise<SessionUser> {
+  const body = await api.post<SessionResponse>("/api/auth/register", input)
   return body.user
 }
 

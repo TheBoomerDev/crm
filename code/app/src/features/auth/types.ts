@@ -35,6 +35,12 @@ export type LoginInput = {
   password: string
 }
 
+export type RegisterInput = {
+  email: string
+  name: string
+  password: string
+}
+
 export type ProfilePatch = {
   name?: string
   locale?: string

@@ -4,6 +4,7 @@ import {
   changePassword,
   login,
   logout,
+  register,
   updateProfile,
 } from "@/features/auth/api"
 import { useManagedAuth } from "@/features/auth/managed-clerk"
@@ -12,6 +13,7 @@ import type {
   ChangePasswordInput,
   LoginInput,
   ProfilePatch,
+  RegisterInput,
   SessionUser,
 } from "@/features/auth/types"
 
@@ -25,6 +27,18 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: (input: LoginInput) => login(input),
+    onSuccess: (user) => {
+      resetUserCache(queryClient)
+      queryClient.setQueryData(sessionQueryKey, user)
+    },
+  })
+}
+
+export function useRegister() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (input: RegisterInput) => register(input),
     onSuccess: (user) => {
       resetUserCache(queryClient)
       queryClient.setQueryData(sessionQueryKey, user)

@@ -20,6 +20,7 @@
 
 mod common;
 
+use std::sync::{Mutex, OnceLock};
 use std::time::Duration as StdDuration;
 
 use axum::body::Body;
@@ -36,7 +37,7 @@ use uuid::Uuid;
 
 use crm::auth::extractors::{ApiKeyAuth, ApiKeys, AuthUser, RequireAdmin, Scope, hash_api_key};
 use crm::auth::jwt::{DEFAULT_ACCESS_TTL, TokenIssuer};
-use crm::auth::rate_limit::{LOGIN_MAX_ATTEMPTS, reset_all_limiters};
+use crm::auth::rate_limit::{LOGIN_MAX_ATTEMPTS, REGISTER_MAX_ATTEMPTS, reset_all_limiters};
 use crm::config::{Config, ConfigInput};
 use crm::error::AppError;
 use crm::http::middleware as mw;
@@ -46,6 +47,13 @@ use crm::state::AppState;
 const SECRET: &str = "auth-middleware-test-secret-0123456789abcdef";
 const DATABASE: &str = "crm_auth_middleware_test";
 const ALLOWED_ORIGIN: &str = "http://localhost:5173";
+
+fn rate_limit_test_lock() -> std::sync::MutexGuard<'static, ()> {
+    static LOCK: OnceLock<Mutex<()>> = OnceLock::new();
+    LOCK.get_or_init(|| Mutex::new(()))
+        .lock()
+        .expect("rate-limit test lock")
+}
 
 // ---------------------------------------------------------------------------
 // Harness
@@ -636,6 +644,7 @@ async fn login_stub(Json(payload): Json<Value>) -> Json<Value> {
 
 #[tokio::test]
 async fn the_login_limiter_answers_429_with_retry_after_and_keeps_the_body() {
+    let _rate_limit_lock = rate_limit_test_lock();
     reset_all_limiters();
 
     let app = Router::new()
@@ -711,6 +720,62 @@ async fn the_login_limiter_answers_429_with_retry_after_and_keeps_the_body() {
     // Un GET a la misma ruta no consume presupuesto (y no existe: 405).
     let get_reply = call(&app, Method::GET, "/api/auth/login", &[], None).await;
     assert_ne!(get_reply.status, StatusCode::TOO_MANY_REQUESTS);
+
+    reset_all_limiters();
+}
+
+#[tokio::test]
+async fn the_registration_limiter_answers_429_and_does_not_change_login_budget() {
+    let _rate_limit_lock = rate_limit_test_lock();
+    reset_all_limiters();
+
+    let app = Router::new()
+        .route("/api/auth/register", post(login_stub))
+        .route("/api/auth/login", post(login_stub))
+        .layer(middleware::from_fn(mw::login_rate_limit))
+        .layer(middleware::from_fn(mw::register_rate_limit));
+
+    let content_type = ("content-type".to_owned(), "application/json".to_owned());
+    let ip = ("x-forwarded-for".to_owned(), "198.51.100.10".to_owned());
+    let body = br#"{"email":"new@example.com","name":"New","password":"secreto-de-test"}"#;
+
+    for attempt in 1..=REGISTER_MAX_ATTEMPTS {
+        let reply = call(
+            &app,
+            Method::POST,
+            "/api/auth/register",
+            &[ip.clone(), content_type.clone()],
+            Some(body),
+        )
+        .await;
+        assert_eq!(reply.status, StatusCode::OK, "intento {attempt}");
+    }
+
+    let limited = call(
+        &app,
+        Method::POST,
+        "/api/auth/register",
+        &[ip.clone(), content_type.clone()],
+        Some(body),
+    )
+    .await;
+    assert_eq!(limited.status, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(limited.code(), "rate_limited");
+    assert!(limited.headers.contains_key("retry-after"));
+
+    // The registration bucket is separate: login still receives all five tries.
+    let login_body = br#"{"email":"new@example.com","password":"secreto-de-test"}"#;
+    for attempt in 1..=LOGIN_MAX_ATTEMPTS {
+        let reply = call(
+            &app,
+            Method::POST,
+            "/api/auth/login",
+            &[ip.clone(), content_type.clone()],
+            Some(login_body),
+        )
+        .await;
+        assert_eq!(reply.status, StatusCode::OK, "login intento {attempt}");
+    }
 
     reset_all_limiters();
 }

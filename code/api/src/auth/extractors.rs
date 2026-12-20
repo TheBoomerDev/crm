@@ -416,7 +416,7 @@ impl AuthUser {
             return Err(unauthenticated());
         }
 
-        if claims.tv != 0 && user.token_version != claims.tv {
+        if user.token_version != claims.tv {
             tracing::debug!(
                 reason = "stale_token_version",
                 "token emitido con un token_version anterior"

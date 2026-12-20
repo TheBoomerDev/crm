@@ -131,6 +131,7 @@ pub fn build(state: AppState) -> Router {
         // heredan auth, rate limits y el fallback JSON.
         .merge(crate::domain::activities::calendar::calendar_routes())
         .layer(middleware::from_fn(mw::login_rate_limit))
+        .layer(middleware::from_fn(mw::register_rate_limit))
         .layer(middleware::from_fn(mw::api_key_rate_limit))
         .fallback(api_not_found);
 

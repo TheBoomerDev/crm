@@ -77,9 +77,10 @@ const CORS_MAX_AGE: Duration = Duration::from_secs(600);
 /// Custom headers the SPA is allowed to send when it runs on another origin.
 const CORS_EXTRA_HEADERS: [&str; 2] = ["idempotency-key", "x-request-id"];
 
-/// Largest login body the rate limiter is willing to buffer to find the email.
-/// A login payload is two short strings; anything bigger is not a login.
-const MAX_LOGIN_BODY_BYTES: usize = 8 * 1024;
+/// Largest small auth body the rate limiters buffer to find the email.
+/// A login or registration payload is short; anything bigger is rejected before
+/// it reaches password hashing or user creation.
+const MAX_AUTH_BODY_BYTES: usize = 8 * 1024;
 
 /// Header names as constants so the router and the tests cannot drift.
 pub fn request_id_header() -> HeaderName {
@@ -458,7 +459,7 @@ pub async fn login_rate_limit(request: Request, next: Next) -> Response {
     let path = parts.uri.path().to_owned();
     let ip = client_ip(&parts.headers);
 
-    let bytes = match axum::body::to_bytes(body, MAX_LOGIN_BODY_BYTES).await {
+    let bytes = match axum::body::to_bytes(body, MAX_AUTH_BODY_BYTES).await {
         Ok(bytes) => bytes,
         Err(_) => {
             return AppError::new(
@@ -478,6 +479,48 @@ pub async fn login_rate_limit(request: Request, next: Next) -> Response {
             path = %path,
             retry_after_s = limited.retry_after_secs(),
             "rate limit de login alcanzado"
+        );
+        return too_many_requests(limited.retry_after());
+    }
+
+    next.run(Request::from_parts(parts, Body::from(bytes)))
+        .await
+}
+
+/// Registration limiter middleware: 3 attempts / 15 min per IP+email.
+///
+/// It uses the same bounded body buffering and normalized email keying as login,
+/// but keeps a separate tighter budget because registration creates durable
+/// state. Every POST attempt counts, including validation failures.
+pub async fn register_rate_limit(request: Request, next: Next) -> Response {
+    if request.method() != Method::POST || !request.uri().path().ends_with("/register") {
+        return next.run(request).await;
+    }
+
+    let (parts, body) = request.into_parts();
+    let path = parts.uri.path().to_owned();
+    let ip = client_ip(&parts.headers);
+
+    let bytes = match axum::body::to_bytes(body, MAX_AUTH_BODY_BYTES).await {
+        Ok(bytes) => bytes,
+        Err(_) => {
+            return AppError::new(
+                "payload_too_large",
+                StatusCode::PAYLOAD_TOO_LARGE,
+                "el cuerpo del registro supera el tamaño máximo",
+            )
+            .into_response();
+        }
+    };
+
+    let email = login_email(&bytes);
+    let key = rate_limit::register_key(&ip, email.as_deref().unwrap_or("-"));
+
+    if let Err(limited) = rate_limit::register_limiter().check(&key) {
+        tracing::warn!(
+            path = %path,
+            retry_after_s = limited.retry_after_secs(),
+            "rate limit de registro alcanzado"
         );
         return too_many_requests(limited.retry_after());
     }

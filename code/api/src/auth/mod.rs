@@ -40,8 +40,8 @@ pub use password::{
     verify_password,
 };
 pub use rate_limit::{
-    API_MAX_REQUESTS, API_WINDOW, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW, RateLimited, RateLimiter,
-    api_limiter, login_limiter,
+    API_MAX_REQUESTS, API_WINDOW, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW, REGISTER_MAX_ATTEMPTS,
+    REGISTER_WINDOW, RateLimited, RateLimiter, api_limiter, login_limiter, register_limiter,
 };
 pub use session::{
     ACCESS_COOKIE, Environment, REFRESH_COOKIE, REFRESH_TOKEN_BYTES, SESSION_TTL_DAYS, Session,

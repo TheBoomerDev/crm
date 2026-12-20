@@ -1,9 +1,9 @@
 {
   "format": 1,
   "project": "crm-core",
-  "source_commit": "704242ff238e2fc2eff969504efc33019b534bdd",
-  "source_tree": "11bc024c239b1a8396cf48fabfd976db3fc24d49",
-  "tag": "crm-open-source-cloud-baseline",
+  "source_commit": "70ef700215b2548ffb7fa95e91294ab24982d923",
+  "source_tree": "69ae22c4185b2feda2c4662c98c254e8d853cd8f",
+  "tag": "crm-auth-registration",
   "image_digest": null,
   "file_count": 368,
   "files": [
@@ -73,7 +73,7 @@
     },
     {
       "path": "code/api/src/auth/extractors.rs",
-      "sha256": "64e05284cef334a5aa17290d72a2a81c4d201b2eae0ba7b7e66826759d7da405"
+      "sha256": "5597225d92cca6f00691932dcc9c770cc52b492169c94b0f7c124ca18b15b3dc"
     },
     {
       "path": "code/api/src/auth/jwt.rs",
@@ -81,7 +81,7 @@
     },
     {
       "path": "code/api/src/auth/mod.rs",
-      "sha256": "a2eca2db355dbdab3354a59d281e2d4b6d418a301d6cf3f497797a40882c5810"
+      "sha256": "7a725e0c531e16e0d787264b93541d3aceb128dd91f92d197c77bc21bdf642dc"
     },
     {
       "path": "code/api/src/auth/password.rs",
@@ -89,11 +89,11 @@
     },
     {
       "path": "code/api/src/auth/rate_limit.rs",
-      "sha256": "7e8091208308efb8bf4866d75fd525558ffde424b9ab5a219bb62447f0e06ca4"
+      "sha256": "b545543b83ecf75541879112f5a435bb7bde7561c697ddaa489a21d52e35a82d"
     },
     {
       "path": "code/api/src/auth/routes.rs",
-      "sha256": "22608908d4ec988218cd06bc7f9ab622d86a78ee2f58fbb8f8346dde0bd64e5e"
+      "sha256": "e5928070c3de4f1f261c98361be8c342f8c2685f7ec70f0444e7242c75903e9f"
     },
     {
       "path": "code/api/src/auth/session/cookies.rs",
@@ -393,7 +393,7 @@
     },
     {
       "path": "code/api/src/http/middleware.rs",
-      "sha256": "8b909643f8057412175c2ef6c0f6a17f1ba750d0da10a1bb09841a374e9dc47b"
+      "sha256": "d3eb6dfc2b12fe2feca6615e79a2cbd4030f7f69a66f759e7dd0636a70b8422c"
     },
     {
       "path": "code/api/src/http/mod.rs",
@@ -445,7 +445,7 @@
     },
     {
       "path": "code/api/src/router.rs",
-      "sha256": "299b2333c73f6d5a9f8c65a0670a917b8ed9923736fe2f8c9b5622f5c8877cc6"
+      "sha256": "604ba558aa54b4b55b12038f8657199edfb32ca19061837848d2bc3aaaaeaec8"
     },
     {
       "path": "code/api/src/seed.rs",
@@ -481,7 +481,7 @@
     },
     {
       "path": "code/api/tests/auth_middleware.rs",
-      "sha256": "ba212d533381d8748b75826e53affde44ba8a6fc7806a0c47f0f716b8e19199d"
+      "sha256": "95dd57b0e5a4837cbf60ee977219c5680b2bc9fd9c5f6ffb245cbc68a1cfb4b9"
     },
     {
       "path": "code/api/tests/auth_routes.rs",
@@ -825,7 +825,7 @@
     },
     {
       "path": "code/app/src/features/auth/api.ts",
-      "sha256": "aa7a05880839b7ae79f32d64155346de2b8846a19ac9f44594c3289b0cc99e32"
+      "sha256": "1f2f8f0b491ebf393407745d5aac49339a8ecf9b156bc05317af5370d490887c"
     },
     {
       "path": "code/app/src/features/auth/login-page.test.tsx",
@@ -861,15 +861,15 @@
     },
     {
       "path": "code/app/src/features/auth/sign-up-page.tsx",
-      "sha256": "02b8fc7202ff44a302767ba443670fe9c46d3df07e5bdf01a943467d6ec31bcd"
+      "sha256": "fd6da1817eb443cc75b85ab42d57b75156844390f8c5faf8a5a8e06cc42756b6"
     },
     {
       "path": "code/app/src/features/auth/types.ts",
-      "sha256": "a672fcd3665e55b83754352034e4a41f7a65420b96bfac37da7ef33cfd9333d2"
+      "sha256": "719b29aa8f2def3f3e3d350232f573487ef240ea17d2e265a95909be8368ceae"
     },
     {
       "path": "code/app/src/features/auth/use-auth.ts",
-      "sha256": "1f0f617684fa87f05e40d7928c5e7bea8fdc2c38227a2f4815add1dcf3a25ee3"
+      "sha256": "94ef729c53c9ce5a17fe05b38612f0f5b84f85c74c75aaed548d71773cbf416e"
     },
     {
       "path": "code/app/src/features/calendar/api.ts",
@@ -1309,7 +1309,7 @@
     },
     {
       "path": "code/app/src/locales/en/auth.json",
-      "sha256": "e29c388143868701b52283183e063fcfa54fb64e6c2fb9612fb81e4a4c2e0634"
+      "sha256": "a33d7f566a5f122807f518d06151b472dd93b405fdc2c4e90a4a4f23d5cafd2d"
     },
     {
       "path": "code/app/src/locales/en/calendar.json",
@@ -1357,7 +1357,7 @@
     },
     {
       "path": "code/app/src/locales/es/auth.json",
-      "sha256": "70426a771303bf2ce5d52105179d81b68c8b8e3881d20f85e46bd0908b76fa99"
+      "sha256": "61f395b8596b52c4b2b6aaebb4eeb8f51a5d05df3e14075bef6f03a1c4baa1c2"
     },
     {
       "path": "code/app/src/locales/es/calendar.json",
