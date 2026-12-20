@@ -1,9 +1,9 @@
 {
   "format": 1,
   "project": "crm-core",
-  "source_commit": "256c26a4079436e03755408c03cf48b3b23e558d",
-  "source_tree": "279c1ec38b3bd1e28304bc6723f4f0f0aafccd2f",
-  "tag": "256c26a",
+  "source_commit": "9399d6fac90c1f51a028e5c4e643aca267d2cf96",
+  "source_tree": "39064dfee3597329bf16ebeb59abc6bf63534b12",
+  "tag": "9399d6f",
   "image_digest": null,
   "file_count": 372,
   "files": [
@@ -37,7 +37,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5b7593767ac61b586bb75b9c1a8bac83b72113dcf971dd2a22a2c420c11cb0e1"
+      "sha256": "d2bae6b1c9c254b7b71959fc775ccacbd81ea2a6216a9b15db3c74fde7dc70c8"
     },
     {
       "path": "code/api/.env.example",
@@ -609,7 +609,7 @@
     },
     {
       "path": "code/app/index.html",
-      "sha256": "0965647f3dc8900efb7fe79ca8c9acc6be7a389afa36397f95a9f65341127ed6"
+      "sha256": "c04222ea080196b54c579f8a4c9b5e2d22302db97e4ff5c814a8f048b00e8b42"
     },
     {
       "path": "code/app/package.json",
@@ -1329,7 +1329,7 @@
     },
     {
       "path": "code/app/src/locales/en/common.json",
-      "sha256": "b59c63845fac6ae47712c4db67d0bdc44eb19052903139d3dad9115c1f9ea1f6"
+      "sha256": "ee6271e1df5b6cd159a0a247b01fd8ee4bad7bd533283d04ef0aa4d41eab1ffd"
     },
     {
       "path": "code/app/src/locales/en/companies.json",
@@ -1381,7 +1381,7 @@
     },
     {
       "path": "code/app/src/locales/es/common.json",
-      "sha256": "132ce857269fd38d0d26156687fe6c4b47a630eb0f8842a12813ce98c5da34e5"
+      "sha256": "6892362305f2f9ac37ab5aac24ad92d94821d93c7f7e20d386d97c898eb5f2e9"
     },
     {
       "path": "code/app/src/locales/es/companies.json",

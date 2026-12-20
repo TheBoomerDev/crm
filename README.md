@@ -1,6 +1,6 @@
-# CRM (nombre de trabajo)
+# Relay by BoomerDev
 
-CRM propio, mínimo y operativo: **registro y calendario de lo que hacemos y de lo que tenemos que hacer** con empresas, contactos y oportunidades.
+Relay is a focused, self hosted CRM: **a record and calendar of what we do and what we need to do** with companies, contacts and opportunities.
 
 No es un CRM de producto ni un clon de HubSpot. Es una herramienta interna de una sola cartera: empresas, sus empleados/contactos, las interacciones que hemos tenido, los leads y líneas de negocio abiertas con cada una, y las próximas acciones en calendario.
 
@@ -237,7 +237,7 @@ CRM_ADMIN_NAME=Admin
 
 ## Decisiones abiertas (no bloquean el diseño)
 
-1. **Nombre de producto.** `crm` es nombre de trabajo. Candidatos: `nexo`, `trato`, `bitácora`. Decidir antes del primer deploy con dominio.
+1. **Product name.** `Relay` is the product name. Technical identifiers remain `crm` for compatibility.
 2. **Etapas de pipeline fijas o configurables.** MVP: fijas (`new → contacted → qualified → proposal → won/lost`). Configurables solo si aparece fricción real.
 3. **Pipedrive/Airtable como importadores.** Diferidos; la arquitectura de importadores los admite sin cambios.
 4. **Adjuntos.** Fuera hasta que haga falta de verdad.

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "CRM"
+    "name": "Relay"
   },
   "actions": {
     "create": "Crear",
