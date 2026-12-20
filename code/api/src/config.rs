@@ -67,8 +67,15 @@ pub struct ConfigInput {
     pub crm_twenty_base_url: Option<String>,
     /// Twenty API key (`CRM_TWENTY_API_KEY`). Never logged, never persisted.
     pub crm_twenty_api_key: Option<String>,
-    /// Billing boundary (`BILLING_MODE`), defaulting to self hosted.
     pub billing_mode: Option<String>,
+    pub stripe_secret_key: Option<String>,
+    pub stripe_webhook_secret: Option<String>,
+    pub stripe_publishable_key: Option<String>,
+    pub stripe_managed_price_id: Option<String>,
+    pub clerk_jwks_url: Option<String>,
+    pub clerk_issuer: Option<String>,
+    pub clerk_authorized_parties: Option<String>,
+    pub clerk_secret_key: Option<String>,
 }
 
 /// Validated runtime configuration. Secrets are never exposed through `Debug`.
@@ -101,6 +108,14 @@ pub struct Config {
     pub timezone: chrono_tz::Tz,
     /// Whether managed billing integrations may be constructed.
     pub billing_mode: BillingMode,
+    pub clerk_jwks_url: Option<String>,
+    pub clerk_issuer: Option<String>,
+    pub clerk_authorized_parties: Vec<String>,
+    clerk_secret_key: Option<String>,
+    stripe_secret_key: Option<String>,
+    stripe_webhook_secret: Option<String>,
+    stripe_publishable_key: Option<String>,
+    stripe_managed_price_id: Option<String>,
     /// Hosts accepted by the MCP transport (`CRM_MCP_ALLOWED_HOSTS`).
     ///
     /// rmcp rejects any `Host` header outside this list (DNS-rebinding guard).
@@ -263,6 +278,57 @@ impl Config {
                 .filter(|value| !value.is_empty())
                 .unwrap_or("self_hosted"),
         )?;
+        let stripe_secret_key = normalize_optional(raw.stripe_secret_key);
+        let stripe_webhook_secret = normalize_optional(raw.stripe_webhook_secret);
+        let stripe_publishable_key = normalize_optional(raw.stripe_publishable_key);
+        let stripe_managed_price_id = normalize_optional(raw.stripe_managed_price_id);
+        let clerk_jwks_url = normalize_optional(raw.clerk_jwks_url);
+        let clerk_issuer = normalize_optional(raw.clerk_issuer);
+        let clerk_authorized_parties = raw
+            .clerk_authorized_parties
+            .unwrap_or_default()
+            .split(',')
+            .map(str::trim)
+            .filter(|v| !v.is_empty())
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+        let clerk_secret_key = normalize_optional(raw.clerk_secret_key);
+        if billing_mode == BillingMode::Managed {
+            let missing = [
+                ("CLERK_SECRET_KEY", clerk_secret_key.is_none()),
+                ("CLERK_JWKS_URL", clerk_jwks_url.is_none()),
+                ("CLERK_ISSUER", clerk_issuer.is_none()),
+                (
+                    "CLERK_AUTHORIZED_PARTIES",
+                    clerk_authorized_parties.is_empty(),
+                ),
+            ]
+            .into_iter()
+            .filter_map(|(name, missing)| missing.then_some(name))
+            .collect::<Vec<_>>();
+            if !missing.is_empty() {
+                return Err(AppError::config(format!(
+                    "BILLING_MODE=managed requiere estas variables de Clerk: {}. Obtén CLERK_SECRET_KEY en Clerk Dashboard → API Keys → Secret keys; CLERK_JWKS_URL y CLERK_ISSUER en JWT Templates / configuración de la instancia; y CLERK_AUTHORIZED_PARTIES en la configuración de dominios autorizados. Inyecta los valores desde el proveedor de despliegue.",
+                    missing.join(", ")
+                )));
+            }
+            if !clerk_jwks_url
+                .as_deref()
+                .is_some_and(|url| url.starts_with("https://"))
+            {
+                return Err(AppError::config(
+                    "CLERK_JWKS_URL debe ser una URL HTTPS de la instancia Clerk.",
+                ));
+            }
+            if !clerk_issuer
+                .as_deref()
+                .is_some_and(|issuer| issuer.starts_with("https://"))
+            {
+                return Err(AppError::config(
+                    "CLERK_ISSUER debe ser el issuer HTTPS exacto de la instancia Clerk.",
+                ));
+            }
+        }
 
         let mcp_allowed_hosts = match raw.crm_mcp_allowed_hosts.as_deref() {
             Some(raw) => raw
@@ -302,6 +368,14 @@ impl Config {
             static_dir,
             timezone,
             billing_mode,
+            stripe_secret_key,
+            stripe_webhook_secret,
+            stripe_publishable_key,
+            stripe_managed_price_id,
+            clerk_jwks_url,
+            clerk_issuer,
+            clerk_authorized_parties,
+            clerk_secret_key,
             mcp_allowed_hosts,
             twenty_base_url: normalize_optional(raw.crm_twenty_base_url)
                 .map(|url| url.trim_end_matches('/').to_owned()),
@@ -315,10 +389,27 @@ impl Config {
         self.twenty_api_key.as_deref()
     }
 
+    pub fn stripe_secret_key(&self) -> Option<&str> {
+        self.stripe_secret_key.as_deref()
+    }
+    pub fn stripe_webhook_secret(&self) -> Option<&str> {
+        self.stripe_webhook_secret.as_deref()
+    }
+    pub fn stripe_publishable_key(&self) -> Option<&str> {
+        self.stripe_publishable_key.as_deref()
+    }
+    pub fn stripe_managed_price_id(&self) -> Option<&str> {
+        self.stripe_managed_price_id.as_deref()
+    }
+
     /// JWT signing secret. Kept behind an accessor so it cannot be logged by
     /// accident through `Debug` or a struct dump.
     pub fn jwt_secret(&self) -> &str {
         &self.jwt_secret
+    }
+
+    pub fn clerk_secret_key(&self) -> Option<&str> {
+        self.clerk_secret_key.as_deref()
     }
 }
 
@@ -366,6 +457,13 @@ mod tests {
     fn billing_mode_selects_managed_explicitly() {
         let config = Config::from_input(ConfigInput {
             billing_mode: Some("managed".into()),
+            stripe_secret_key: Some("sk_test_config_only".into()),
+            stripe_webhook_secret: Some("whsec_config_only".into()),
+            stripe_managed_price_id: Some("price_approved_test".into()),
+            clerk_secret_key: Some("sk_test_config_only".into()),
+            clerk_jwks_url: Some("https://clerk.example/.well-known/jwks.json".into()),
+            clerk_issuer: Some("https://clerk.example".into()),
+            clerk_authorized_parties: Some("https://crm.example.com".into()),
             ..input()
         })
         .unwrap();

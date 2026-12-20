@@ -58,6 +58,10 @@ export class ApiError extends Error {
 }
 
 export const UNAUTHORIZED_EVENT = "crm:unauthorized"
+let tokenGetter: (() => Promise<string | null>) | null = null
+export function setApiTokenGetter(getter: (() => Promise<string | null>) | null) {
+  tokenGetter = getter
+}
 
 type RequestOptions = Omit<RequestInit, "body"> & { body?: unknown }
 
@@ -66,12 +70,14 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
   let response: Response
   try {
+    const token = tokenGetter ? await tokenGetter().catch(() => null) : null
     response = await fetch(path, {
       credentials: "include",
       ...rest,
       headers: {
         Accept: "application/json",
         ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
       body: body === undefined ? undefined : JSON.stringify(body),

@@ -40,6 +40,7 @@ No es un CRM de producto ni un clon de HubSpot. Es una herramienta interna de un
 |---|---|
 | [`docs/PRD.md`](docs/PRD.md) | Alcance funcional, historias, reglas de negocio, criterios de aceptación |
 | [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Stack, topología de repos, capas, seguridad, despliegue, veredicto Rust |
+| [`docs/CLERK_MANAGED_AUTH.md`](docs/CLERK_MANAGED_AUTH.md) | Frontera managed con Clerk, JWT, mapeo de tenant y operación |
 | [`docs/MODELO_DATOS.md`](docs/MODELO_DATOS.md) | Colecciones, campos, índices, invariantes, deduplicación |
 | [`docs/API.md`](docs/API.md) | Contrato REST: rutas, payloads, errores, paginación, auth |
 | [`docs/MCP.md`](docs/MCP.md) | Tools MCP, esquemas, scopes, límites |

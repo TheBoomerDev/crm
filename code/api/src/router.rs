@@ -115,6 +115,7 @@ pub fn build(state: AppState) -> Router {
         .nest("/imports", crate::domain::imports::routes::imports_routes())
         // Catálogo, descuentos y ofertas comerciales.
         .merge(crate::domain::offers::offers_routes())
+        .nest("/billing", crate::billing::routes())
         // `/api/activities` (docs/API.md §Actividades, F4-02). Mismo stack y
         // mismo patrón que empresas y contactos: el subrouter declara `/`,
         // `/{id}`, `/{id}/complete`, `/{id}/reschedule`, `/{id}/cancel` y

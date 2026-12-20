@@ -30,6 +30,28 @@ pub struct IndexReport {
 pub fn specified_indexes() -> BTreeMap<&'static str, Vec<IndexModel>> {
     let mut by_collection: BTreeMap<&'static str, Vec<IndexModel>> = BTreeMap::new();
 
+    // Managed billing is optional, but when enabled these unique keys make
+    // customer mapping and webhook claiming safe across retries and workers.
+    let billing_customers = by_collection.entry("billing_customers").or_default();
+    billing_customers.push(unique_plain(
+        doc! { "user_id": 1 },
+        "billing_customers_user_unique",
+    ));
+    billing_customers.push(unique_plain(
+        doc! { "customer_id": 1 },
+        "billing_customers_customer_unique",
+    ));
+    let billing_events = by_collection.entry("billing_events").or_default();
+    billing_events.push(unique_plain(
+        doc! { "event_id": 1 },
+        "billing_events_event_unique",
+    ));
+    let billing_subscriptions = by_collection.entry("billing_subscriptions").or_default();
+    billing_subscriptions.push(unique_plain(
+        doc! { "user_id": 1 },
+        "billing_subscriptions_user_unique",
+    ));
+
     // companies ------------------------------------------------------------
     let companies = by_collection.entry("companies").or_default();
     companies.push(unique_partial(
@@ -305,6 +327,18 @@ fn plain(keys: Document, name: &'static str) -> IndexModel {
         .build()
 }
 
+fn unique_plain(keys: Document, name: &'static str) -> IndexModel {
+    IndexModel::builder()
+        .keys(keys)
+        .options(
+            IndexOptions::builder()
+                .name(name.to_owned())
+                .unique(true)
+                .build(),
+        )
+        .build()
+}
+
 /// Unique index over the whole collection.
 fn unique(keys: Document, name: &'static str) -> IndexModel {
     IndexModel::builder()
@@ -382,7 +416,7 @@ mod tests {
     #[test]
     fn declares_every_index_from_the_data_model() {
         let grouped = specified_indexes();
-        assert_eq!(grouped.len(), 16, "dieciséis colecciones con índices");
+        assert_eq!(grouped.len(), 19, "diecinueve colecciones con índices");
 
         let names: Vec<String> = grouped
             .values()
@@ -397,7 +431,7 @@ mod tests {
 
         assert_eq!(
             names.len(),
-            51,
+            55,
             "MODELO_DATOS §11 más los índices del catálogo, ofertas y wallet managed, hay {}",
             names.len()
         );

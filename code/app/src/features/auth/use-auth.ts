@@ -6,6 +6,7 @@ import {
   logout,
   updateProfile,
 } from "@/features/auth/api"
+import { useManagedAuth } from "@/features/auth/managed-clerk"
 import { resetUserCache, sessionQueryKey } from "@/features/auth/session"
 import type {
   ChangePasswordInput,
@@ -38,9 +39,10 @@ export function useLogin() {
  */
 export function useLogout() {
   const queryClient = useQueryClient()
+  const managedAuth = useManagedAuth()
 
   return useMutation({
-    mutationFn: () => logout(),
+    mutationFn: () => managedAuth.signOut ? managedAuth.signOut() : logout(),
     onSettled: () => {
       resetUserCache(queryClient)
     },

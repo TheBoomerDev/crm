@@ -7,6 +7,7 @@ import { GuestOnly, RequireSession } from "@/features/auth/require-session"
 import { AuthProvider } from "@/features/auth/session"
 
 const LoginPage = lazy(() => import("@/features/auth/login-page"))
+const SignUpPage = lazy(() => import("@/features/auth/sign-up-page"))
 const DashboardPage = lazy(() => import("@/features/dashboard/dashboard-page"))
 const NextActionsPage = lazy(() => import("@/features/next-actions/next-actions-page"))
 const CompaniesPage = lazy(() => import("@/features/companies/companies-page"))
@@ -67,6 +68,7 @@ export function AppRouter() {
     <AuthProvider>
       <Routes>
         <Route path="/login" element={<GuestOnly>{page(<LoginPage />)}</GuestOnly>} />
+        <Route path="/sign-up" element={page(<SignUpPage />)} />
 
         <Route
           element={

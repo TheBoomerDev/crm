@@ -6,6 +6,7 @@ import { BrowserRouter } from "react-router-dom"
 import { AppRouter } from "@/app/router"
 import { ThemeProvider } from "@/lib/theme"
 import { createQueryClient } from "@/lib/query-client"
+import { ManagedClerkProvider } from "@/features/auth/managed-clerk"
 
 import "@/lib/i18n"
 import "@/index.css"
@@ -25,7 +26,7 @@ ReactDOM.createRoot(container).render(
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <BrowserRouter>
-          <AppRouter />
+          <ManagedClerkProvider><AppRouter /></ManagedClerkProvider>
         </BrowserRouter>
       </ThemeProvider>
     </QueryClientProvider>

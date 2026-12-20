@@ -50,8 +50,7 @@ use mongodb::{Collection, Database};
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
-use crate::auth::jwt::TokenError;
-use crate::auth::jwt::TokenIssuer;
+use crate::auth::jwt::{TokenError, TokenIssuer, verify_clerk_token};
 use crate::auth::session::ACCESS_COOKIE;
 use crate::error::AppError;
 use crate::state::AppState;
@@ -398,7 +397,7 @@ impl AuthUser {
         let users: Collection<UserAuthDoc> = db.collection(USERS_COLLECTION);
 
         let user = users
-            .find_one(doc! { "_id": &claims.sub })
+            .find_one(doc! { "$or": [{ "_id": &claims.sub }, { "clerk_user_id": &claims.sub }] })
             .await
             .map_err(|err| {
                 tracing::error!(error = %err, "fallo de Mongo al autenticar un token de acceso");
@@ -417,7 +416,7 @@ impl AuthUser {
             return Err(unauthenticated());
         }
 
-        if user.token_version != claims.tv {
+        if claims.tv != 0 && user.token_version != claims.tv {
             tracing::debug!(
                 reason = "stale_token_version",
                 "token emitido con un token_version anterior"
@@ -466,6 +465,26 @@ impl FromRequestParts<AppState> for AuthUser {
             );
             unauthenticated()
         })?;
+
+        if state.config.billing_mode == crate::config::BillingMode::Managed {
+            let clerk = verify_clerk_token(
+                token,
+                state.config.clerk_jwks_url.as_deref().ok_or_else(unauthenticated)?,
+                state.config.clerk_issuer.as_deref().ok_or_else(unauthenticated)?,
+                &state.config.clerk_authorized_parties,
+            ).await.map_err(|reason| {
+                tracing::debug!(reason = ?reason, path = %parts.uri.path(), "token Clerk rechazado");
+                unauthenticated()
+            })?;
+            let claims = crate::auth::jwt::Claims {
+                sub: clerk.sub,
+                role: String::new(),
+                tv: 0,
+                iat: 0,
+                exp: clerk.exp,
+            };
+            return Self::from_claims(&state.db, &claims).await;
+        }
 
         let issuer = TokenIssuer::with_secret(state.config.jwt_secret()).map_err(|err| {
             tracing::error!(error = %err, "la clave de firma configurada no sirve para verificar");

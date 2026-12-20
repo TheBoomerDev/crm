@@ -1,11 +1,11 @@
 {
   "format": 1,
   "project": "crm-core",
-  "source_commit": "3979cef606eb0172c5e1118744f8e91a6027e53e",
-  "source_tree": "6032231aeba5fb67eba117a6eba294c8daef9e15",
-  "tag": "v0.1.8",
+  "source_commit": "704242ff238e2fc2eff969504efc33019b534bdd",
+  "source_tree": "11bc024c239b1a8396cf48fabfd976db3fc24d49",
+  "tag": "crm-open-source-cloud-baseline",
   "image_digest": null,
-  "file_count": 366,
+  "file_count": 368,
   "files": [
     {
       "path": ".dockerignore",
@@ -13,7 +13,11 @@
     },
     {
       "path": ".env.example",
-      "sha256": "8e4f0e250c6d5a00c9bde6fc9be5414a99ee372aa9187fddb0feb3004b13e317"
+      "sha256": "4fd98d2280fe7db06f56fbfa934b6b7c16bcc607f3516606471ebe3d9597e644"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "993e943107616f0a29549ef39674eca53024ca7fea43c84378f505083c577d32"
     },
     {
       "path": "Dockerfile",
@@ -24,28 +28,28 @@
       "sha256": "9e3665e22eb2d97cc3d5072e2e3a42f3519e4e386e256f30d825e9891536dc28"
     },
     {
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
       "path": "Makefile",
       "sha256": "30c2d7bb4e562179b6a1499bf03597e9cb1e213e6084eedaf2438dbf9e7b40ad"
     },
     {
       "path": "README.md",
-      "sha256": "5fbb5e70fbb73d4a09179403e1c924bb3722efc8c2a279ba4495add0504079ff"
+      "sha256": "5b7593767ac61b586bb75b9c1a8bac83b72113dcf971dd2a22a2c420c11cb0e1"
     },
     {
       "path": "code/api/.env.example",
-      "sha256": "fe198314b94503ab7a5a011e1df18062e966c37a8dc0b9151c8c09dea141b410"
+      "sha256": "440671d26ba96355d2102ad6565e824064925ad58ecbef3240269d134e619f0c"
     },
     {
       "path": "code/api/AGENTS.md",
       "sha256": "ddcb13be7315036ae94a5de6d013bc5d5b5f0ccf3584c3f0f50932876dc73eee"
     },
     {
-      "path": "code/api/Cargo.lock",
-      "sha256": "f892e9f55236a60e2458076ba29482870e96a5751d846ab533e3d95fe8e638b8"
-    },
-    {
       "path": "code/api/Cargo.toml",
-      "sha256": "0ea3a136dd1f7c3b30ece35f9f6e24631572895b04e36fe3687a7050de55033b"
+      "sha256": "b1db30fad44e1801628a9534da939b7c75154ba3b5d2a1f63483f2a836146aab"
     },
     {
       "path": "code/api/README.md",
@@ -69,11 +73,11 @@
     },
     {
       "path": "code/api/src/auth/extractors.rs",
-      "sha256": "69ba1f1d313dece1c933fa92cd7f1e840ce5f9c06b2ce71658cb0ab052c13213"
+      "sha256": "64e05284cef334a5aa17290d72a2a81c4d201b2eae0ba7b7e66826759d7da405"
     },
     {
       "path": "code/api/src/auth/jwt.rs",
-      "sha256": "0ded336bbebb1f5c75f71c7ecfef90f9309a163c4911483f8ac05a497a9d2c5a"
+      "sha256": "ec29762c396a2383303deda90a387b37a50b10e941fe5e810f6b05f63de60381"
     },
     {
       "path": "code/api/src/auth/mod.rs",
@@ -104,16 +108,20 @@
       "sha256": "bb5fa97e740a027c5a93e0668da28c37f06faf38b984040465a58a953ff5bf80"
     },
     {
+      "path": "code/api/src/billing.rs",
+      "sha256": "7a1dfae0e1f61c0728fb77e7f054776f474b6e0add471c2a9ce3665c77175be0"
+    },
+    {
       "path": "code/api/src/cli/mod.rs",
       "sha256": "dcae59aded3b010f1679cf5007fa8ded2075da0c63f637f9700724dcd835b686"
     },
     {
       "path": "code/api/src/config.rs",
-      "sha256": "531af37d1b6d0af0c2c74ab3a65afcaf88831c1235e18e9b7bf3bed35b867847"
+      "sha256": "d8d9f4de86bb2206aa12f349bbdd5f9af9720e089aaf9a49b33ebe3e34b24858"
     },
     {
       "path": "code/api/src/db/indexes.rs",
-      "sha256": "86979ac00cf34c81f7905a2eb98480294b30d54ed523fcb765f6fb8b2501456a"
+      "sha256": "517336090101bb21c3716e2505311be1bfa29e3653eb4156190f8d8e30881ae9"
     },
     {
       "path": "code/api/src/db/migrations.rs",
@@ -397,7 +405,7 @@
     },
     {
       "path": "code/api/src/lib.rs",
-      "sha256": "217e4c19ef8d5ed7c176a0bccfdce64cfd6d3b40d8248d15ec22d1c7d7c823bb"
+      "sha256": "d46be0facd73b6b5d72691da7a3ee6e93aae7ded9054d0683bc16433293676bc"
     },
     {
       "path": "code/api/src/main.rs",
@@ -437,7 +445,7 @@
     },
     {
       "path": "code/api/src/router.rs",
-      "sha256": "2a9d31b19d9ad75948cdd1458308287b2fa8a2f440c4e61664b5d4c1de9d1f9c"
+      "sha256": "299b2333c73f6d5a9f8c65a0670a917b8ed9923736fe2f8c9b5622f5c8877cc6"
     },
     {
       "path": "code/api/src/seed.rs",
@@ -449,7 +457,7 @@
     },
     {
       "path": "code/api/src/wallet.rs",
-      "sha256": "f8fc1135311d6d298c4f273d0f50e5349bc15f73b3e00cf20639f90f51964056"
+      "sha256": "69ad766cfd310c95d617786c20e706308eee52720ca9034fad7c1d674fb42c4e"
     },
     {
       "path": "code/api/tests/activities_acceptance.rs",
@@ -604,12 +612,8 @@
       "sha256": "0965647f3dc8900efb7fe79ca8c9acc6be7a389afa36397f95a9f65341127ed6"
     },
     {
-      "path": "code/app/package-lock.json",
-      "sha256": "019f8823ac7a6ed6a0c7963ae28e5542fa15b7ac330dd378ba57d8f612aa5f40"
-    },
-    {
       "path": "code/app/package.json",
-      "sha256": "9ecec44fd11a2fdeaca71ab7009b76dcda639c34b4ae7b9c995ecff4f738e2ba"
+      "sha256": "db677789da52ed1ccde6ff885cc80a35fdde33a030eba4fc5c7f3ebc2fa7a314"
     },
     {
       "path": "code/app/playwright.config.ts",
@@ -629,7 +633,7 @@
     },
     {
       "path": "code/app/src/app/router.tsx",
-      "sha256": "461af1345c5efac627f9da465fcc87c858c1aca2f0d3f551c6c8b849cae75bb9"
+      "sha256": "744c01cd64c22869f8cf3dcff1bc590f63679a3803fa86110d5a873c2cea1c94"
     },
     {
       "path": "code/app/src/app/shell.test.tsx",
@@ -829,7 +833,11 @@
     },
     {
       "path": "code/app/src/features/auth/login-page.tsx",
-      "sha256": "891dd973e32141d810c3d2f132411ea1136e78caa6dfb77a661f807a66d9520a"
+      "sha256": "a14544e0ed671ccbb215a2d8f9a752aff8cd4dd23ba34d81c620daf7d4fc649c"
+    },
+    {
+      "path": "code/app/src/features/auth/managed-clerk.tsx",
+      "sha256": "3ecde81638bc587c059bbb2e47670bc7c6030a0fe62486bd05b5a89fac8543dc"
     },
     {
       "path": "code/app/src/features/auth/profile-page.test.tsx",
@@ -852,12 +860,16 @@
       "sha256": "64ce7c1b101e2ebc7c95a0aa337e9cfba7316afd92f74db4a67587c8d3823e21"
     },
     {
+      "path": "code/app/src/features/auth/sign-up-page.tsx",
+      "sha256": "02b8fc7202ff44a302767ba443670fe9c46d3df07e5bdf01a943467d6ec31bcd"
+    },
+    {
       "path": "code/app/src/features/auth/types.ts",
       "sha256": "a672fcd3665e55b83754352034e4a41f7a65420b96bfac37da7ef33cfd9333d2"
     },
     {
       "path": "code/app/src/features/auth/use-auth.ts",
-      "sha256": "9d864d48f76d668e84a7b311e60f001d919e575928982f126c1217d00b52a94f"
+      "sha256": "1f0f617684fa87f05e40d7928c5e7bea8fdc2c38227a2f4815add1dcf3a25ee3"
     },
     {
       "path": "code/app/src/features/calendar/api.ts",
@@ -1257,7 +1269,7 @@
     },
     {
       "path": "code/app/src/lib/api.ts",
-      "sha256": "97f6220b72168e269a04069bcda1ebe698d125bed431369c08429a43beaabf5a"
+      "sha256": "c3ba5822b49ddbb745401b4223a6e96d268b9b40a8a941413aa217ab982f9889"
     },
     {
       "path": "code/app/src/lib/dates.ts",
@@ -1389,7 +1401,7 @@
     },
     {
       "path": "code/app/src/main.tsx",
-      "sha256": "828a8876511659d36367816712c9e13ed8f6c6cb4015a1652e511b274b5f0f35"
+      "sha256": "9f0865734a616657e657ae0add4b8b15c20f707ab731db7ef0bceee96e4b5bbc"
     },
     {
       "path": "code/app/src/test/setup.ts",
@@ -1397,7 +1409,7 @@
     },
     {
       "path": "code/app/src/vite-env.d.ts",
-      "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+      "sha256": "a9f8b380dacecaac44384a5fe0191458872a0eecd420044c612e1d3c70dbba94"
     },
     {
       "path": "code/app/tsconfig.json",
@@ -1414,10 +1426,6 @@
     {
       "path": "code/app/wrangler.toml",
       "sha256": "b2862b8c30b2d8db6bdde75c2614b767d1acfba2f5e2d5ae6387cb14c13873ee"
-    },
-    {
-      "path": "code/app/yarn.lock",
-      "sha256": "9242d767a4fa4f4ebd220b3d963b63ef5d04cb059dab85e6b7fc824fe1c402f1"
     },
     {
       "path": "docker-compose.yml",
@@ -1469,7 +1477,7 @@
     },
     {
       "path": "scripts/export_public.py",
-      "sha256": "4e0c46e6485ee2f7f23f5cde30a32ff2f1e98635fb8055910675932c9dd9a2d0"
+      "sha256": "ba9051aa9f91c0bd503faf56a0a31ae3342bf6d376c24693e66313799337fdc5"
     }
   ]
 }

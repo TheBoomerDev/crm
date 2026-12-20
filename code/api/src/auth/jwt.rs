@@ -20,7 +20,10 @@ use std::time::Duration;
 
 use chrono::{DateTime, Utc};
 use jsonwebtoken::errors::ErrorKind;
-use jsonwebtoken::{Algorithm, DecodingKey, EncodingKey, Header, Validation, decode, encode};
+use jsonwebtoken::jwk::JwkSet;
+use jsonwebtoken::{
+    Algorithm, DecodingKey, EncodingKey, Header, Validation, decode, decode_header, encode,
+};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -44,6 +47,15 @@ pub struct Claims {
     pub iat: i64,
     /// Expires at, seconds since the epoch.
     pub exp: i64,
+}
+
+/// Claims issued by Clerk for managed authentication.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ClerkClaims {
+    pub sub: String,
+    pub exp: i64,
+    pub iss: String,
+    pub azp: String,
 }
 
 /// Why a token was rejected. Both variants map to `401` at the HTTP layer, but
@@ -173,6 +185,52 @@ impl TokenIssuer {
 
         Ok(data.claims)
     }
+}
+
+/// Verifies a Clerk JWT against the configured remote JWKS document.
+pub async fn verify_clerk_token(
+    token: &str,
+    jwks_url: &str,
+    issuer: &str,
+    authorized_parties: &[String],
+) -> Result<ClerkClaims, TokenError> {
+    let header = decode_header(token).map_err(|_| TokenError::Invalid)?;
+    if header.alg != Algorithm::RS256 {
+        return Err(TokenError::Invalid);
+    }
+    let kid = header.kid.as_deref().ok_or(TokenError::Invalid)?;
+    let jwks = reqwest::Client::new()
+        .get(jwks_url)
+        .send()
+        .await
+        .map_err(|_| TokenError::Invalid)?
+        .error_for_status()
+        .map_err(|_| TokenError::Invalid)?
+        .json::<JwkSet>()
+        .await
+        .map_err(|_| TokenError::Invalid)?;
+    let jwk = jwks.find(kid).ok_or(TokenError::Invalid)?;
+    let key = DecodingKey::from_jwk(jwk).map_err(|_| TokenError::Invalid)?;
+    let mut validation = Validation::new(Algorithm::RS256);
+    validation.leeway = 0;
+    validation.set_issuer(&[issuer]);
+    validation.set_required_spec_claims(&["exp", "sub", "iss"]);
+    let claims = decode::<ClerkClaims>(token, &key, &validation)
+        .map_err(|err| {
+            if err.kind() == &ErrorKind::ExpiredSignature {
+                TokenError::Expired
+            } else {
+                TokenError::Invalid
+            }
+        })?
+        .claims;
+    if claims.sub.is_empty()
+        || claims.iss != issuer
+        || !authorized_parties.iter().any(|party| party == &claims.azp)
+    {
+        return Err(TokenError::Invalid);
+    }
+    Ok(claims)
 }
 
 #[cfg(test)]

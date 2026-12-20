@@ -16,17 +16,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWLIST = (
     ".dockerignore", ".env.example", "Dockerfile", "Makefile", "README.md",
-    "INDEX_AGENT.md", "docker-compose.yml", "docs/API.md", "docs/ARQUITECTURA.md",
+    "LICENSE", "INDEX_AGENT.md", ".github/workflows/ci.yml", "docker-compose.yml", "docs/API.md", "docs/ARQUITECTURA.md",
     "docs/IMPORTACION.md", "docs/MODELO_DATOS.md", "docs/MCP.md", "docs/OPEN-CORE-GOAL-PLAN.md",
     "docs/OPEN-SOURCE-MARKET-ANALYSIS.md", "docs/PRD.md", "docs/PUBLIC-EXPORT.md", "docs/PUBLIC-PRIVATE-REPOSITORY-TOPOLOGY.md",
     "docs/UI_UX.md", "code/api", "code/app", "scripts/export_public.py",
 )
 EXCLUDED_PARTS = {".git", "node_modules", "target", "dist", "test-results", "playwright-report", "__pycache__"}
+EXCLUDED_NAMES = {"Cargo.lock", "package-lock.json", "yarn.lock"}
 SECRET_PATTERNS = (
     re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"),
     re.compile(r"(?im)^(?:export\s+)?(?:API_KEY|API_TOKEN|AUTH_TOKEN|PASSWORD|SECRET|PRIVATE_KEY)=[^\s#]{12,}\s*$"),
     re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{20,}\b"),
-    re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
+    re.compile(r"\bsk_(?:live|test)_[A-Za-z0-9]{10,}\b"),
+    re.compile(r"\bpk_(?:live|test)_[A-Za-z0-9]{10,}\b"),
+    re.compile(r"\bclerk_[A-Za-z0-9]{20,}\b"),
 )
 FORBIDDEN_NAMES = re.compile(r"(?i)(^|/)(secrets?|credentials?|private|backups?|dumps?|handoffs?)(/|$)|\.(?:pem|key|p12|pfx)$")
 
@@ -41,7 +44,7 @@ def files_for(entry: str) -> list[Path]:
         return [path]
     if not path.is_dir():
         raise SystemExit(f"allowlist entry does not exist: {entry}")
-    return sorted(p for p in path.rglob("*") if p.is_file() and not (set(p.relative_to(ROOT).parts) & EXCLUDED_PARTS))
+    return sorted(p for p in path.rglob("*") if p.is_file() and p.name not in EXCLUDED_NAMES and not (set(p.relative_to(ROOT).parts) & EXCLUDED_PARTS))
 
 
 def scan(paths: list[Path]) -> list[str]:

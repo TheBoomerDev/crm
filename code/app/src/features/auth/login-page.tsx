@@ -13,6 +13,8 @@ import { Label } from "@/components/ui/label"
 import { safeNextTarget } from "@/features/auth/require-session"
 import { useLogin } from "@/features/auth/use-auth"
 import { ApiError } from "@/lib/api"
+import { SignIn } from "@clerk/clerk-react"
+import { managedAuthEnabled } from "@/features/auth/managed-clerk"
 
 /**
  * Validation messages are i18n keys, translated where they are rendered — the
@@ -41,6 +43,9 @@ type LoginValues = z.infer<typeof loginSchema>
  * from a wrong password, and the UI must not reintroduce that oracle.
  */
 export default function LoginPage() {
+  if (managedAuthEnabled) {
+    return <div className="grid min-h-dvh place-items-center bg-muted/30 p-4"><SignIn routing="path" path="/login" signUpUrl="/sign-up" fallbackRedirectUrl="/" /></div>
+  }
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()

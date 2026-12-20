@@ -11,6 +11,8 @@ use mongodb::Database;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+use crate::billing::allows_new_metered_reservation;
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct WalletOperation {
     pub tenant_id: String,
@@ -58,6 +60,8 @@ pub enum WalletError {
     BillingDisabled,
     #[error("idempotency_key_conflict")]
     IdempotencyKeyConflict,
+    #[error("entitlement_required")]
+    EntitlementRequired,
     #[error("insufficient_credits")]
     InsufficientCredits,
     #[error("operation_not_cataloged")]
@@ -95,6 +99,16 @@ pub trait ManagedWalletStore: Send + Sync {
     ) -> WalletFuture<Reservation>;
 }
 
+/// Enforces the subscription gate before a managed meter reservation.
+/// Existing reservations can still be confirmed by the store; this gate only
+/// applies to new debits.
+pub fn require_meter_entitlement(status: &str) -> Result<(), WalletError> {
+    if allows_new_metered_reservation(status) {
+        Ok(())
+    } else {
+        Err(WalletError::EntitlementRequired)
+    }
+}
 /// Managed adapter backed by an injected persistent implementation.
 pub struct ManagedWalletAdapter {
     store: std::sync::Arc<dyn ManagedWalletStore>,
@@ -131,6 +145,18 @@ impl SelfHostedWallet {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn meter_requires_active_entitlement() {
+        assert!(require_meter_entitlement("active").is_ok());
+        assert_eq!(
+            require_meter_entitlement("degraded"),
+            Err(WalletError::EntitlementRequired)
+        );
+        assert_eq!(
+            require_meter_entitlement("revoked"),
+            Err(WalletError::EntitlementRequired)
+        );
+    }
     #[test]
     fn self_hosted_does_not_write_or_require_a_wallet() {
         let result = SelfHostedWallet.reserve(WalletOperation {
